@@ -1,12 +1,9 @@
 import PySide6.QtCore
+from app_win import main_app
 
 def main():
 
-    # Prints PySide6 version
-    print(PySide6.__version__)
-
-    # Prints the Qt version used to compile PySide6
-    print(PySide6.QtCore.__version__)
+    main_app()
 
 if __name__ == "__main__":
     main()
