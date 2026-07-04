@@ -27,4 +27,51 @@ python PyLib --OptionalISBN
 
 ## Author
 
+## What is the project?
 
+- I was a program that builds a user collection of books via user input
+
+## What is the minimal viable product?
+
+1. Start the program (most basic would by via `python3 main.py`)
+2. Program takes in user input in the form of ISBN ID
+3. Scraps a DB API to gather metadata about the book into a collection
+4. Ability to get info on the persistent/stored collection of books
+
+## What are the nice have to haves?
+
+- GUI interface for non-technical users
+- Standalone application also for non-technical users
+  - More difficult for cross-platform
+- Ability to looks and filter a collection by various metadata
+- Additional metadata that can be entered about an entry alongside the ISBN's
+meta data
+- Ability to create multiple collections or sub-collections (or just straight 
+  categories in a greater collection for things like wishlists, read, to-read, 
+  ratings, etc for entries)
+- Output a collection to another format like CSV or something
+
+## When is the project compelete
+
+- Suppose when the MVP, filtering, and multiple collections options are atleast 
+  implemented
+
+## Current Workflow
+
+### TODO
+
+1. Get a window on the screen (need to learn to do this)
+2. Learn how to get metadata about a book via ISBN
+  - What kind of data do I get back? How do I want to store what I get back?
+    - How do programs load persistent data? Write to a file and load that file 
+      whenever the program starts up?
+3. Get user input via GUI entry (subwindows in our windowed app that takes entry 
+and then send it to some function that gets metadata on the entry?)
+
+### DOING
+
+1. Working on how to get a screen to showup in Python on startup
+
+### DONE
+
+### BUGS/NOTSURE
