@@ -41,6 +41,7 @@ python PyLib --OptionalISBN
 ## What are the nice have to haves?
 
 - GUI interface for non-technical users
+  - Plan what the GUI should do, thus the features needed for minimal use
 - Standalone application also for non-technical users
   - More difficult for cross-platform
 - Ability to looks and filter a collection by various metadata
@@ -70,7 +71,9 @@ and then send it to some function that gets metadata on the entry?)
 
 ### DOING
 
-1. Working on how to get a screen to showup in Python on startup
+1. Working on how to get a screen to showup in Python on startup (was going to 
+use tkinter, but for somehting more modern looking when with PySide6)
+    - Plan out basic UI
 
 ### DONE
 

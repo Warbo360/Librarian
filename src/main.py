@@ -1,8 +1,12 @@
-from gui import main_window
+import PySide6.QtCore
 
 def main():
 
-    main_window()
+    # Prints PySide6 version
+    print(PySide6.__version__)
+
+    # Prints the Qt version used to compile PySide6
+    print(PySide6.QtCore.__version__)
 
 if __name__ == "__main__":
     main()
