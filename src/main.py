@@ -1,9 +1,8 @@
-import PySide6.QtCore
-from app_win import main_app
+from main_win import main_window
 
 def main():
 
-    main_app()
+    main_window()
 
 if __name__ == "__main__":
     main()
