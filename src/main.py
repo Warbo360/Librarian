@@ -1,8 +1,7 @@
-from main_win import main_window
 
 def main():
 
-    main_window()
+    print("Welcome to Librarian!")
 
 if __name__ == "__main__":
     main()
