@@ -1,6 +1,5 @@
-from PySide6.QtCore import Signal
-from PySide6.QtGui import QAction, Qt
-from PySide6.QtWidgets import QDockWidget, QHBoxLayout, QHeaderView, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QSizePolicy, QStatusBar, QTableView, QTableWidget, QTableWidgetItem, QWidget
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QPushButton, QStatusBar
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -34,3 +33,9 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
+
+        # Push Button Central Widget
+
+        button: QPushButton = QPushButton("Practice Button")
+        button.clicked.connect(lambda: print("This is a test"))
+        self.setCentralWidget(button)
