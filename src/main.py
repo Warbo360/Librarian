@@ -1,6 +1,6 @@
 import sys
 from PySide6.QtWidgets import QApplication
-from mwin import MainWindow
+from mwin import CentralMainWinWidget, MainWindow
 
 
 def main():
@@ -10,7 +10,7 @@ def main():
 if __name__ == "__main__":
 
     app = QApplication(sys.argv)
-    main_window = MainWindow()
-    # main_window.resize(800, 600)
-    main_window.showMaximized()
+    central_widget: CentralMainWinWidget = CentralMainWinWidget()
+    main_window = MainWindow(central_widget)
+    main_window.show()
     sys.exit(app.exec())
