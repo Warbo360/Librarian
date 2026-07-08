@@ -1,10 +1,13 @@
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QPushButton, QStatusBar
+from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QPushButton, QStatusBar, QWidget
 
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, central_widget: QWidget | None = None):
         super().__init__()
         self.setWindowTitle("Librarian")
+        
+        if central_widget:
+            self.setCentralWidget(central_widget)
 
         # Sub-Widgets
         self.about_message: QMessageBox = QMessageBox(self)
@@ -33,9 +36,3 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
-
-        # Push Button Central Widget
-
-        button: QPushButton = QPushButton("Practice Button")
-        button.clicked.connect(lambda: print("This is a test"))
-        self.setCentralWidget(button)
