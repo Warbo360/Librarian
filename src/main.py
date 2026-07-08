@@ -1,7 +1,7 @@
 import sys
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QGraphicsScene
 from central_widget import CentralDataWidget
-from mwin import MainWindow
+from mwin import CentralContainerWidget, MainWindow
 
 
 def main():
@@ -11,7 +11,10 @@ def main():
 if __name__ == "__main__":
 
     app = QApplication(sys.argv)
-    center = CentralDataWidget()
+    center = CentralContainerWidget(
+        QGraphicsScene(),
+        "This is some text that goes here"
+    )
     main_window = MainWindow(center)
     main_window.showMaximized()
     sys.exit(app.exec())
