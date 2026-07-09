@@ -74,6 +74,7 @@ and then send it to some function that gets metadata on the entry?)
 1. Working on how to get a screen to showup in Python on startup (was going to 
 use tkinter, but for somehting more modern looking when with PySide6)
     - Plan out basic UI
+2. Figure out how to add image items or QImage items to a Widget
 
 ### DONE
 
