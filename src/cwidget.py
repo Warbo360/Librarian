@@ -19,11 +19,10 @@ class CentralContainerWidget(QGraphicsView):
         for i in range(3):
             label = QLabel()
             pixmap = QPixmap('test_pics/test.jpg')
-
-        label = QLabel(self)
-        pixmap = QPixmap('test_pics/test.jpg')
-        label.setPixmap(pixmap)
-        layout.addWidget(label)
+            label.setPixmap(pixmap)
+            label.setScaledContents(True)
+            label.setFixedSize(200, 150)
+            layout.addWidget(label)
 
     def add_book_pix(self, image: str, layout: QGridLayout) -> None:
         if image.endswith(("png", "jpg", "jpeg", "jfif", "svg")):
