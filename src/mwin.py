@@ -38,3 +38,6 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
+        add_book_action.triggered.connect(lambda: 
+            print(f"Hello!")
+        )
