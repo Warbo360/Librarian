@@ -17,6 +17,7 @@ class MainWindow(QMainWindow):
         # Menu bar and menu bar sub-menus
         self.menu_bar: QMenuBar = self.menuBar()
         self.file_menu: QMenu = self.menu_bar.addMenu("File")
+        self.edit_menu: QMenu = self.menu_bar.addMenu("Edit")
         self.import_menu: QMenu = self.menu_bar.addMenu("Import")
         self.export_menu: QMenu = self.menu_bar.addMenu("Export")
         self.setting_menu: QMenu = self.menu_bar.addMenu("Settings")
@@ -26,6 +27,7 @@ class MainWindow(QMainWindow):
         # Menu bar and sub-menu actions signals
         exit_action: QAction = self.file_menu.addAction("Exit", self.close)
         about_action: QAction = self.help_menu.addAction("About")
+        add_book_action: QAction = self.edit_menu.addAction("Add Book")
 
         # Status bar
 

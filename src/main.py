@@ -11,10 +11,7 @@ def main():
 if __name__ == "__main__":
 
     app = QApplication(sys.argv)
-    center = CentralContainerWidget(
-        QGraphicsScene(),
-        "This is some text that goes here"
-    )
+    center = CentralContainerWidget(QGraphicsScene())
     main_window = MainWindow(center)
     main_window.showMaximized()
     sys.exit(app.exec())

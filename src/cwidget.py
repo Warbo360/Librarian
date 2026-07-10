@@ -1,4 +1,5 @@
-from PySide6.QtWidgets import QGraphicsView, QGraphicsScene
+from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGridLayout, QLabel
+from PySide6.QtGui import QPixmap
 
 
 class CentralContainerWidget(QGraphicsView):
@@ -12,4 +13,22 @@ class CentralContainerWidget(QGraphicsView):
             scene.addText(scene_text)
             self.setScene(scene)
             self.show()
-        print(f"This is a central container")
+        layout = QGridLayout()
+        self.setWindowTitle("Book Viewer")
+        label = QLabel(self)
+        pixmap = QPixmap('test_pics/test.jpg')
+        label.setPixmap(pixmap)
+        layout.addWidget(label)
+        self.setLayout(layout)
+
+    def add_pix(self, image: str, layout: QGridLayout) -> None:
+        if image.endswith(("png", "jpg", "jpeg", "jfif", "svg")):
+            new_label: QLabel = QLabel(self)
+            pixmap: QPixmap = QPixmap(image)
+            new_label.setPixmap(pixmap)
+            layout.addWidget(new_label)
+        else:
+            return None
+
+    def remove_pix(self, layout: QGridLayout, label: QLabel):
+        layout.removeWidget(label)
