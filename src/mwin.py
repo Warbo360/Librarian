@@ -1,5 +1,5 @@
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QGraphicsScene, QGraphicsView, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
+from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -36,16 +36,3 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
-
-class CentralContainerWidget(QGraphicsView):
-    def __init__(
-            self,
-            scene: QGraphicsScene | None = None,
-            scene_text: str | None = None
-    ):
-        super().__init__()
-        if scene and scene_text:
-            scene.addText(scene_text)
-            self.setScene(scene)
-            self.show()
-        print(f"This is a central container")

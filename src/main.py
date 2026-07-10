@@ -1,7 +1,7 @@
 import sys
 from PySide6.QtWidgets import QApplication, QGraphicsScene
-from central_widget import CentralDataWidget
-from mwin import CentralContainerWidget, MainWindow
+from cwidget import CentralContainerWidget
+from mwin import MainWindow
 
 
 def main():
