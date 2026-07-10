@@ -14,14 +14,18 @@ class CentralContainerWidget(QGraphicsView):
             self.setScene(scene)
             self.show()
         layout = QGridLayout()
-        self.setWindowTitle("Book Viewer")
+        self.setLayout(layout)
+
+        for i in range(3):
+            label = QLabel()
+            pixmap = QPixmap('test_pics/test.jpg')
+
         label = QLabel(self)
         pixmap = QPixmap('test_pics/test.jpg')
         label.setPixmap(pixmap)
         layout.addWidget(label)
-        self.setLayout(layout)
 
-    def add_pix(self, image: str, layout: QGridLayout) -> None:
+    def add_book_pix(self, image: str, layout: QGridLayout) -> None:
         if image.endswith(("png", "jpg", "jpeg", "jfif", "svg")):
             new_label: QLabel = QLabel(self)
             pixmap: QPixmap = QPixmap(image)
