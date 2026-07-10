@@ -21,8 +21,8 @@ class CentralContainerWidget(QGraphicsView):
             pixmap = QPixmap('test_pics/test.jpg')
             label.setPixmap(pixmap)
             label.setScaledContents(True)
-            label.setFixedSize(200, 150)
-            layout.addWidget(label)
+            label.setFixedSize(125, 175)
+            layout.addWidget(label, i, 0, 2, 0)
 
     def add_book_pix(self, image: str, layout: QGridLayout) -> None:
         if image.endswith(("png", "jpg", "jpeg", "jfif", "svg")):
