@@ -1,6 +1,8 @@
-from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGridLayout, QLabel
+from PySide6.QtCore import QSize
+from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGridLayout, QLabel, QListView
 from PySide6.QtGui import QPixmap
 
+THUMBNAIL_SIZE = QSize(200, 200)
 
 class CentralContainerWidget(QGraphicsView):
     def __init__(
@@ -13,8 +15,14 @@ class CentralContainerWidget(QGraphicsView):
             scene.addText(scene_text)
             self.setScene(scene)
             self.show()
-        layout = QGridLayout()
-        self.setLayout(layout)
+        self.view = QListView()
+        self.view.setViewMode(QListView.ViewMode.IconMode)
+        self.view.setIconSize(THUMBNAIL_SIZE)
+        self.view.setGridSize(QSize(220, 240))
+        self.view.setResizeMode(QListView.ResizeMode.Adjust)
+        self.view.setMovement(QListView.Movement.Static)
+        self.view.setUniformItemSizes(True)
+        self.view.setSpacing(10)
 
         for i in range(3):
             label = QLabel()
@@ -22,7 +30,6 @@ class CentralContainerWidget(QGraphicsView):
             label.setPixmap(pixmap)
             label.setScaledContents(True)
             label.setFixedSize(125, 175)
-            layout.addWidget(label, i, 0, 2, 0)
 
     def add_book_pix(self, image: str, layout: QGridLayout) -> None:
         if image.endswith(("png", "jpg", "jpeg", "jfif", "svg")):
