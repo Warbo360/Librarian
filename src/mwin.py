@@ -12,7 +12,6 @@ class MainWindow(QMainWindow):
         # Sub-Widgets
         self.about_message: QMessageBox = QMessageBox(self)
         self.about_message.setText("Thanks for using Librarian!")
-        self.about_message.resize(100, 100)
 
         # Menu bar and menu bar sub-menus
         self.menu_bar: QMenuBar = self.menuBar()
@@ -24,11 +23,6 @@ class MainWindow(QMainWindow):
         self.view_menu: QMenu = self.menu_bar.addMenu("View")
         self.help_menu: QMenu = self.menu_bar.addMenu("Help")
 
-        # Menu bar and sub-menu actions signals
-        exit_action: QAction = self.file_menu.addAction("Exit", self.close)
-        about_action: QAction = self.help_menu.addAction("About")
-        add_book_action: QAction = self.edit_menu.addAction("Add Book")
-
         # Status bar
 
         self.status_bar: QStatusBar = self.statusBar()
@@ -36,8 +30,13 @@ class MainWindow(QMainWindow):
         status_bar_label.setText("This is a label for the status bar")
         self.status_bar.addPermanentWidget(status_bar_label, 1)
 
+        # Menu bar and sub-menu actions signals
+        exit_action: QAction = self.file_menu.addAction("Exit", self.close)
+        about_action: QAction = self.help_menu.addAction("About")
+        add_book_action: QAction = self.edit_menu.addAction("Add Book")
+
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
-        add_book_action.triggered.connect(lambda: 
-            print(f"Hello!")
+        add_book_action.triggered.connect(
+            lambda: print(f"Hello!")
         )
