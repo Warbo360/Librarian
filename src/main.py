@@ -16,6 +16,7 @@ if __name__ == "__main__":
     center = QWidget()
     layout = QHBoxLayout()
     viewer = BookViewer()
+    viewer.resize(200, 200)
     lib = LibSelect()
     layout.addWidget(viewer)
     layout.addWidget(lib)

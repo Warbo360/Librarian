@@ -1,5 +1,6 @@
+from PySide6.QtCore import QSize
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtWidgets import QListView, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QListView, QVBoxLayout
 
 # Will be alongside a viewgraphic widget that holds the books covers
 # while this widget will hold a vertical collection of libraries that already
@@ -15,5 +16,8 @@ class LibSelect(QListView):
         palette = self.palette()
         palette.setColor(QPalette.ColorRole.Window, QColor("blue"))
         self.setPalette(palette)
+
         layout = QVBoxLayout()
         self.setLayout(layout)
+
+        self.setMaximumWidth(200)
