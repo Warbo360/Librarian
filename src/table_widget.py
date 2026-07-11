@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QTableWidget, QTableWidgetItem
 
-class CentralDataWidget(QTableWidget):
+class TableWidget(QTableWidget):
     def __init__(self):
         super().__init__()
         
