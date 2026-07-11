@@ -1,6 +1,6 @@
-from PySide6.QtCore import QSize
+from __future__ import annotations
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtWidgets import QListView, QVBoxLayout
+from PySide6.QtWidgets import QListWidget, QVBoxLayout, QListWidgetItem
 
 # Will be alongside a viewgraphic widget that holds the books covers
 # while this widget will hold a vertical collection of libraries that already
@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QListView, QVBoxLayout
 # Need to re-size so its takes up maybe 1/8 of the verical right side of the
 # screen but can be re-sized by the user
 
-class LibSelect(QListView):
+class LibSelect(QListWidget):
     def __init__(self):
         super().__init__()
         self.setAutoFillBackground(True)
@@ -21,3 +21,12 @@ class LibSelect(QListView):
         self.setLayout(layout)
 
         self.setMaximumWidth(200)
+
+    def add_library(self, lib_widget: LibraryWidget):
+        self.insertItem(lib_widget)
+
+
+class LibraryWidget(QListWidgetItem):
+    def __init__(self, lib_title: str):
+        super().__init__()
+        self.setText(lib_title)

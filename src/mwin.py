@@ -34,9 +34,13 @@ class MainWindow(QMainWindow):
         exit_action: QAction = self.file_menu.addAction("Exit", self.close)
         about_action: QAction = self.help_menu.addAction("About")
         add_book_action: QAction = self.edit_menu.addAction("Add Book")
+        add_library_action: QAction = self.edit_menu.addAction("Add Library")
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
         add_book_action.triggered.connect(
             lambda: print(f"Hello!")
+        )
+        add_library_action.triggered.connect(
+            lambda: print(f"I still need to build a dialog box to add a lib!")
         )
