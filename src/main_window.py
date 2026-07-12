@@ -1,6 +1,6 @@
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
-from book_viewer_widget import BookViewer
+from book_viewer_widget import BookScene, BookViewer, BookWidget
 from lib_select_widget import LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
@@ -8,18 +8,20 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Librarian")
         
-        if central_widget:
-            self.setCentralWidget(central_widget)
-
         # Sub-Widgets
         self.about_message: QMessageBox = QMessageBox(self)
         self.about_message.setText("Thanks for using Librarian!")
 
-        center_widget = QWidget()
-        layout = QHBoxLayout()
-        lib_widget = LibSelect()
+        center_widget: QWidget = QWidget()
+        layout: QHBoxLayout = QHBoxLayout()
+        lib_widget: LibSelect = LibSelect()
 
-        book_collection_widget = BookViewer()
+        book_collection_widget: BookViewer = BookViewer()
+        book_scene: BookScene = BookScene()
+        book_widget_1: BookWidget = BookWidget()
+        book_scene.add_book(book_widget_1)
+        book_collection_widget.setScene(book_scene)
+
         layout.addWidget(lib_widget)
         layout.addWidget(book_collection_widget)
 
@@ -56,7 +58,7 @@ class MainWindow(QMainWindow):
             lambda: print(f"Hello!")
         )
         add_library_action.triggered.connect(
-            lambda: lib_widget.add_library(LibraryWidget(
-            f"Library {lib_widget.count()}")
+            lambda: lib_widget.add_library(
+                LibraryWidget(f"Library {lib_widget.count()}")
             )
         )

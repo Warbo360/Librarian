@@ -1,6 +1,6 @@
 import sys
 from PySide6.QtWidgets import QApplication
-from mwin import MainWindow
+from main_window import MainWindow
 
 
 def main():
