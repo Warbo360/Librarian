@@ -1,5 +1,7 @@
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
+from book_viewer_widget import BookViewer
+from lib_select_widget import LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -12,6 +14,22 @@ class MainWindow(QMainWindow):
         # Sub-Widgets
         self.about_message: QMessageBox = QMessageBox(self)
         self.about_message.setText("Thanks for using Librarian!")
+
+        center_widget = QWidget()
+        layout = QHBoxLayout()
+
+        lib_widget = LibSelect()
+        test_lib_1 = LibraryWidget("Library 1")
+        test_lib_2 = LibraryWidget("Library 2")
+        lib_widget.insertItems(0, ["test_lib_1", "test_lib_2"])
+
+        book_collection_widget = BookViewer()
+        layout.addWidget(lib_widget)
+        layout.addWidget(book_collection_widget)
+
+        center_widget.setLayout(layout)
+
+        self.setCentralWidget(center_widget)
 
         # Menu bar and menu bar sub-menus
         self.menu_bar: QMenuBar = self.menuBar()
