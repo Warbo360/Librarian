@@ -23,7 +23,7 @@ class LibSelect(QListWidget):
         self.setMaximumWidth(200)
 
     def add_library(self, lib_widget: LibraryWidget):
-        self.insertItem(lib_widget)
+        self.insertItem(self.count() + 1, lib_widget)
 
 
 class LibraryWidget(QListWidgetItem):

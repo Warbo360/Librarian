@@ -17,11 +17,7 @@ class MainWindow(QMainWindow):
 
         center_widget = QWidget()
         layout = QHBoxLayout()
-
         lib_widget = LibSelect()
-        test_lib_1 = LibraryWidget("Library 1")
-        test_lib_2 = LibraryWidget("Library 2")
-        lib_widget.insertItems(0, ["test_lib_1", "test_lib_2"])
 
         book_collection_widget = BookViewer()
         layout.addWidget(lib_widget)
@@ -60,5 +56,7 @@ class MainWindow(QMainWindow):
             lambda: print(f"Hello!")
         )
         add_library_action.triggered.connect(
-            lambda: print(f"I still need to build a dialog box to add a lib!")
+            lambda: lib_widget.add_library(LibraryWidget(
+            f"Library {lib_widget.count()}")
+            )
         )
