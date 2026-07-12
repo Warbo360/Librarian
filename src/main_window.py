@@ -1,6 +1,6 @@
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
-from book_viewer_widget import BookScene, BookViewer, BookWidget
+from book_viewer_widget import BookViewer, BookWidget
 from lib_select_widget import LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
@@ -12,21 +12,27 @@ class MainWindow(QMainWindow):
         self.about_message: QMessageBox = QMessageBox(self)
         self.about_message.setText("Thanks for using Librarian!")
 
+        # Create center widget and layout that will go in it
         center_widget: QWidget = QWidget()
         layout: QHBoxLayout = QHBoxLayout()
+
+        # Lib Widget
         lib_widget: LibSelect = LibSelect()
 
+        ## Book viewer sub-wigdet
         book_collection_widget: BookViewer = BookViewer()
-        book_scene: BookScene = BookScene()
-        book_widget_1: BookWidget = BookWidget()
-        book_scene.add_book(book_widget_1)
-        book_collection_widget.setScene(book_scene)
+        for i in range(100):
+            book = BookWidget(f"Book {i}", "test_pics/test.jpg")
+            book_collection_widget.addItem(book)
 
+        # Adding both sub-wigdets to layout
         layout.addWidget(lib_widget)
         layout.addWidget(book_collection_widget)
 
+        # adding layout to wrapping central widget
         center_widget.setLayout(layout)
 
+        # Setting wrapper widget as central widget of main window
         self.setCentralWidget(center_widget)
 
         # Menu bar and menu bar sub-menus
@@ -40,7 +46,6 @@ class MainWindow(QMainWindow):
         self.help_menu: QMenu = self.menu_bar.addMenu("Help")
 
         # Status bar
-
         self.status_bar: QStatusBar = self.statusBar()
         status_bar_label: QLabel = QLabel()
         status_bar_label.setText("This is a label for the status bar")
