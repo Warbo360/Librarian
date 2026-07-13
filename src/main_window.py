@@ -2,6 +2,7 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QListWidgetItem, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import BookViewer, BookWidget
+import book_viewer_widget
 from lib_select_widget import LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
@@ -22,12 +23,6 @@ class MainWindow(QMainWindow):
 
         ## Book viewer sub-wigdet
         book_collection_widget: BookViewer = BookViewer()
-        for i in range(1000):
-            book = BookWidget(
-                f"Book {i} with some extra text to test wrapping in the label",
-                "test_pics/test.jpg"
-            )
-            book_collection_widget.addItem(book)
 
         # Adding both sub-wigdets to layout
         layout.addWidget(lib_widget)
@@ -69,5 +64,13 @@ class MainWindow(QMainWindow):
         add_library_action.triggered.connect(
             lambda: lib_widget.add_library(
                 LibraryWidget(f"Library {lib_widget.count()}")
+            )
+        )
+        add_book_action.triggered.connect(
+            lambda: book_collection_widget.add_book(
+                BookWidget(
+                f"Book {book_collection_widget.count()}",
+                "test_pics/test.jpg"
+                )
             )
         )
