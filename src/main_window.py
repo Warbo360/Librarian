@@ -58,9 +58,6 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
-        add_library_action.triggered.connect(
-            lambda: AddLibraryDialog().show_dialog()
-        )
         add_book_action.triggered.connect(
             lambda: book_collection_widget.add_book(
                 BookWidget(
@@ -69,3 +66,8 @@ class MainWindow(QMainWindow):
                 )
             )
         )
+        add_library_action.triggered.connect(self.add_library)
+
+    def add_library(self):
+        dialog = AddLibraryDialog(self)
+        dialog.exec()
