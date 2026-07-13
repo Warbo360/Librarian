@@ -24,9 +24,16 @@ class LibSelect(QListWidget):
         self.setMaximumWidth(200)
         self.setSpacing(5)
 
+        self.itemClicked.connect(self.on_library_click)
+
     def add_library(self, lib_widget: LibraryWidget):
         self.insertItem(self.count() + 1, lib_widget)
 
+    def on_library_click(self, library: LibraryWidget):
+        self.currentItem().setSelected(False)
+        library.setSelected(True)
+        self.setCurrentItem(library)
+        print(f"A New Item Was Clicked!")
 
 class LibraryWidget(QListWidgetItem):
     def __init__(self, lib_title: str):
@@ -35,7 +42,3 @@ class LibraryWidget(QListWidgetItem):
         self.book_list: list[BookWidget] = []
         self.curr_selected: bool = False
 
-    @Slot()
-    def add_book(self, book_widget: BookWidget):
-        if self.isSelected():
-            self.book_list.append(book_widget)
