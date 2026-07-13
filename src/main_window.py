@@ -1,5 +1,6 @@
-from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QLayout, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
+from PySide6.QtCore import QSize, Qt
+from PySide6.QtGui import QAction, QIcon
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QListWidgetItem, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import BookViewer, BookWidget
 from lib_select_widget import LibSelect, LibraryWidget
 

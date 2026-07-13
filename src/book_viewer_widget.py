@@ -1,7 +1,7 @@
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPalette
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QListView, QListWidget, QListWidgetItem
+from PySide6.QtWidgets import QListWidget, QListWidgetItem
 
 class BookViewer(QListWidget):
     def __init__(self):
@@ -12,11 +12,15 @@ class BookViewer(QListWidget):
         palette.setColor(QPalette.ColorRole.Window, QColor("blue"))
         self.setPalette(palette)
 
-        self.ViewMode(QListView.ViewMode.IconMode)
-        self.setFlow(QListView.Flow.LeftToRight)
-        self.ResizeMode(QListView.ResizeMode.Adjust)
+        self.setViewMode(QListWidget.ViewMode.IconMode)
+        self.setFlow(QListWidget.Flow.LeftToRight)
+        self.ResizeMode(QListWidget.ResizeMode.Adjust)
+        self.setMovement(QListWidget.Movement.Static)
+        self.setItemAlignment(Qt.AlignmentFlag.AlignVCenter)
         self.setWrapping(True)
-        self.setMovement(QListView.Movement.Static)
+        self.setIconSize(QSize(100, 120))
+        self.setUniformItemSizes(True)
+        self.setWordWrap(True)
 
     def add_book(self, book_item: QListWidgetItem):
         pass
@@ -26,5 +30,6 @@ class BookWidget(QListWidgetItem):
         super().__init__()
         self.setIcon(QIcon(image_path))
         self.setText(book_title)
-        self.setSizeHint(QSize(100, 100))
-        self.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setTextAlignment(Qt.AlignmentFlag.AlignBottom |
+                              Qt.AlignmentFlag.AlignCenter)
+        self.setSizeHint(QSize(100, 140))
