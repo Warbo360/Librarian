@@ -21,6 +21,7 @@ class LibSelect(QListWidget):
         self.setLayout(layout)
 
         self.setMaximumWidth(200)
+        self.setSpacing(5)
 
     def add_library(self, lib_widget: LibraryWidget):
         self.insertItem(self.count() + 1, lib_widget)

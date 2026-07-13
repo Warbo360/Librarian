@@ -20,7 +20,7 @@ class BookViewer(QListWidget):
         self.setUniformItemSizes(True)
         self.setWordWrap(True)
         self.setIconSize(QSize(100, 130))
-        self.setSpacing(20)
+        self.setSpacing(50)
 
     def add_book(self, book_item: QListWidgetItem):
         pass
