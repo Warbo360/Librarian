@@ -1,6 +1,5 @@
-from PySide6.QtCore import Slot
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtWidgets import QListWidget, QVBoxLayout, QListWidgetItem
+from PySide6.QtWidgets import QDialog, QLineEdit, QListWidget, QPushButton, QVBoxLayout, QListWidgetItem
 from book_viewer_widget import BookWidget
 
 # Will be alongside a viewgraphic widget that holds the books covers
@@ -33,12 +32,29 @@ class LibSelect(QListWidget):
         self.currentItem().setSelected(False)
         library.setSelected(True)
         self.setCurrentItem(library)
-        print(f"A New Item Was Clicked!")
 
 class LibraryWidget(QListWidgetItem):
     def __init__(self, lib_title: str):
         super().__init__()
         self.setText(lib_title)
         self.book_list: list[BookWidget] = []
-        self.curr_selected: bool = False
 
+class AddLibraryDialog(QDialog):
+    def __init__(self, parent = None):
+        super(AddLibraryDialog, self).__init__(parent)
+        self.setWindowTitle("Add Library")
+        self.layout: QVBoxLayout = QVBoxLayout()
+        self.edit: QLineEdit = QLineEdit("Library Name:")
+        self.add: QPushButton = QPushButton("Add")
+        self.cancel: QPushButton = QPushButton("Cancel")
+        self.layout.addWidget(self.edit)
+        self.layout.addWidget(self.add)
+        self.layout.addWidget(self.cancel)
+        self.setLayout(self.layout)
+        self.cancel.clicked.connect(self.close_dialog)
+
+    def show_dialog(self):
+        self.exec()
+
+    def close_dialog(self):
+        self.close()

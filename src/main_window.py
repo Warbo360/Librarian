@@ -3,7 +3,7 @@ from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QListWidgetItem, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import BookViewer, BookWidget
 import book_viewer_widget
-from lib_select_widget import LibSelect, LibraryWidget
+from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -59,9 +59,7 @@ class MainWindow(QMainWindow):
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
         add_library_action.triggered.connect(
-            lambda: lib_widget.add_library(
-                LibraryWidget(f"Library {lib_widget.count()}")
-            )
+            lambda: AddLibraryDialog().show_dialog()
         )
         add_book_action.triggered.connect(
             lambda: book_collection_widget.add_book(
