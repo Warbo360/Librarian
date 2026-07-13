@@ -22,8 +22,11 @@ class MainWindow(QMainWindow):
 
         ## Book viewer sub-wigdet
         book_collection_widget: BookViewer = BookViewer()
-        for i in range(100):
-            book = BookWidget(f"Book {i}", "test_pics/test.jpg")
+        for i in range(1000):
+            book = BookWidget(
+                f"Book {i} with some extra text to test wrapping in the label",
+                "test_pics/test.jpg"
+            )
             book_collection_widget.addItem(book)
 
         # Adding both sub-wigdets to layout

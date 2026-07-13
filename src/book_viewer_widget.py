@@ -14,13 +14,13 @@ class BookViewer(QListWidget):
 
         self.setViewMode(QListWidget.ViewMode.IconMode)
         self.setFlow(QListWidget.Flow.LeftToRight)
-        self.ResizeMode(QListWidget.ResizeMode.Adjust)
+        self.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.setMovement(QListWidget.Movement.Static)
-        self.setItemAlignment(Qt.AlignmentFlag.AlignVCenter)
         self.setWrapping(True)
-        self.setIconSize(QSize(100, 120))
         self.setUniformItemSizes(True)
         self.setWordWrap(True)
+        self.setIconSize(QSize(100, 130))
+        self.setSpacing(20)
 
     def add_book(self, book_item: QListWidgetItem):
         pass
@@ -32,4 +32,3 @@ class BookWidget(QListWidgetItem):
         self.setText(book_title)
         self.setTextAlignment(Qt.AlignmentFlag.AlignBottom |
                               Qt.AlignmentFlag.AlignCenter)
-        self.setSizeHint(QSize(100, 140))
