@@ -1,7 +1,10 @@
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPalette
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QListWidget, QListWidgetItem
+from PySide6.QtWidgets import (
+    QDialog, QHBoxLayout, QListWidget, QListWidgetItem, QLabel, QLineEdit,
+    QDialogButtonBox, QWidget, QVBoxLayout
+)
 
 class BookViewer(QListWidget):
     def __init__(self):
@@ -26,9 +29,42 @@ class BookViewer(QListWidget):
         self.addItem(book_item)
 
 class BookWidget(QListWidgetItem):
-    def __init__(self, book_title: str, image_path: str):
+    def __init__(
+        self,
+        book_title: str,
+        image_path: str,
+        parent_lib: LibraryWidget | None = None
+    ):
         super().__init__()
         self.setIcon(QIcon(image_path))
         self.setText(book_title)
-        self.setTextAlignment(Qt.AlignmentFlag.AlignBottom |
-                              Qt.AlignmentFlag.AlignCenter)
+        self.setTextAlignment(
+            Qt.AlignmentFlag.AlignBottom |
+            Qt.AlignmentFlag.AlignCenter
+        )
+        self.parent_lib = None
+
+class AddBookDialog(QDialog):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setWindowTitle("Add Book")
+        self.edit_layout: QHBoxLayout = QHBoxLayout()
+        self.edit_label: QLabel = QLabel("Library Name")
+        self.edit = QLineEdit("", self)
+        self.edit_layout.addWidget(self.edit_label)
+        self.edit_layout.addWidget(self.edit)
+        self.edit_widget: QWidget = QWidget()
+        self.edit_widget.setLayout(self.edit_layout)
+
+        buttons = (
+            QDialogButtonBox.StandardButton.Ok |
+            QDialogButtonBox.StandardButton.Close
+        )
+        self.buttonbox: QDialogButtonBox = QDialogButtonBox(buttons)
+        self.buttonbox.accepted.connect(self.accept)
+        self.buttonbox.rejected.connect(self.reject)
+
+        self.layout: QVBoxLayout = QVBoxLayout()
+        self.layout.addWidget(self.edit_widget)
+        self.layout.addWidget(self.buttonbox)
+        self.setLayout(self.layout)

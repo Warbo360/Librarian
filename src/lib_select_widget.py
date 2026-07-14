@@ -1,5 +1,5 @@
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtWidgets import QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QTextEdit, QVBoxLayout, QListWidgetItem, QWidget
+from PySide6.QtWidgets import QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QVBoxLayout, QListWidgetItem, QWidget
 from book_viewer_widget import BookWidget
 
 # Will be alongside another list widget that holds the books covers and titles
@@ -43,6 +43,11 @@ class LibraryWidget(QListWidgetItem):
         self.setText(lib_title)
         self.book_list: list[BookWidget] = []
         self.book_count: int = 0
+
+    def add_book(self, book: BookWidget):
+        if self.isSelected():
+            self.book_list.append(book)
+            self.book_count += 1
 
 class AddLibraryDialog(QDialog):
     def __init__(self, parent):

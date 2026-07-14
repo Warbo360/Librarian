@@ -1,13 +1,13 @@
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
-from book_viewer_widget import BookViewer, BookWidget
+from book_viewer_widget import AddBookDialog, BookViewer, BookWidget
 from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
         super().__init__()
         self.setWindowTitle("Librarian")
-        
+
         # Sub-Widgets
         self.about_message: QMessageBox = QMessageBox(self)
         self.about_message.setText("Thanks for using Librarian!")
@@ -56,14 +56,7 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
-        add_book_action.triggered.connect(
-            lambda: self.book_collection_widget.add_book(
-                BookWidget(
-                f"Book {self.book_collection_widget.count()}",
-                "test_pics/test.jpg"
-                )
-            )
-        )
+        add_book_action.triggered.connect(self.add_book_dialog)
         add_library_action.triggered.connect(self.add_library_dialog)
 
     def add_library_dialog(self):
@@ -71,3 +64,13 @@ class MainWindow(QMainWindow):
         dialog.show()
         if dialog.exec() and dialog.edit.text():
             self.lib_widget.add_library(LibraryWidget(dialog.edit.text()))
+
+    def add_book_dialog(self):
+        dialog = AddBookDialog(self)
+        if dialog.exec() and dialog.edit.text():
+            self.book_collection_widget.add_book(
+                BookWidget(
+                    dialog.edit.text(),
+                    "test_pics/test.jpg",
+                )
+            )
