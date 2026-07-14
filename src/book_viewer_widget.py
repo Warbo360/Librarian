@@ -33,7 +33,6 @@ class BookWidget(QListWidgetItem):
         self,
         book_title: str,
         image_path: str,
-        parent_lib: LibraryWidget | None = None
     ):
         super().__init__()
         self.setIcon(QIcon(image_path))
