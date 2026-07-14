@@ -1,6 +1,6 @@
-from PySide6.QtGui import QAction, Qt
+from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
-from book_viewer_widget import AddBookDialog, BookViewer, BookWidget
+from book_viewer_widget import AddBookDialog, BookViewer, BookWidget, NoLibSelectDialog
 from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
@@ -66,25 +66,11 @@ class MainWindow(QMainWindow):
             self.lib_widget.add_library(LibraryWidget(dialog.edit.text()))
 
     def add_book_dialog(self):
+        if not self.lib_widget.currentItem():
+            dialog = NoLibSelectDialog().exec()
+            return
         dialog = AddBookDialog(self)
-        if (
-            dialog.exec() and
-            dialog.edit.text()
-        ):
-            if self.lib_widget.currentItem():
-                self.book_collection_widget.add_book(
-                    BookWidget(
-                        dialog.edit.text(),
-                        "test_pics/test.jpg",
-                    )
-                )
-            else:
-                message = QMessageBox(
-                    QMessageBox.Icon.Warning,
-                    "No Selected Library",
-                    "Cannot add a book with no selected library",
-                    QMessageBox.StandardButton.Close,
-                    dialog,
-                    Qt.WindowType.WindowStaysOnTopHint,
-                )
-                message.exec()
+        if (dialog.exec() and dialog.edit.text()):
+            self.book_collection_widget.add_book(
+                BookWidget(dialog.edit.text(), "test_pics/test.jpg")
+            )

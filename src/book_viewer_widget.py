@@ -3,7 +3,7 @@ from PySide6.QtGui import QColor, QIcon, QPalette
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QListWidget, QListWidgetItem, QLabel, QLineEdit,
-    QDialogButtonBox, QWidget, QVBoxLayout
+    QDialogButtonBox, QMessageBox, QWidget, QVBoxLayout
 )
 
 class BookViewer(QListWidget):
@@ -67,3 +67,13 @@ class AddBookDialog(QDialog):
         self.layout.addWidget(self.edit_widget)
         self.layout.addWidget(self.buttonbox)
         self.setLayout(self.layout)
+
+class NoLibSelectDialog(QMessageBox):
+    def __init__(self, parent: AddBookDialog | None = None):
+        super().__init__()
+        self.setIcon(QMessageBox.Icon.Warning)
+        self.setWindowTitle("No Selected Library")
+        self.setText("Cannot add a book with no selected library")
+        self.setStandardButtons(QMessageBox.StandardButton.Close)
+        self.setParent(parent)
+        self.setWindowFlags(Qt.WindowType.WindowStaysOnTopHint)
