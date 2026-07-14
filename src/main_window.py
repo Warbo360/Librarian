@@ -1,7 +1,7 @@
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import BookViewer, BookWidget
-from lib_select_widget import AddLibraryDialog, LibSelect
+from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -17,14 +17,14 @@ class MainWindow(QMainWindow):
         layout: QHBoxLayout = QHBoxLayout()
 
         # Lib Widget
-        lib_widget: LibSelect = LibSelect()
+        self.lib_widget: LibSelect = LibSelect()
 
         ## Book viewer sub-wigdet
-        book_collection_widget: BookViewer = BookViewer()
+        self.book_collection_widget: BookViewer = BookViewer()
 
         # Adding both sub-wigdets to layout
-        layout.addWidget(lib_widget)
-        layout.addWidget(book_collection_widget)
+        layout.addWidget(self.lib_widget)
+        layout.addWidget(self.book_collection_widget)
 
         # adding layout to wrapping central widget
         center_widget.setLayout(layout)
@@ -57,15 +57,17 @@ class MainWindow(QMainWindow):
         # Menu bar and sub-menu action slots
         about_action.triggered.connect(lambda: self.about_message.show())
         add_book_action.triggered.connect(
-            lambda: book_collection_widget.add_book(
+            lambda: self.book_collection_widget.add_book(
                 BookWidget(
-                f"Book {book_collection_widget.count()}",
+                f"Book {self.book_collection_widget.count()}",
                 "test_pics/test.jpg"
                 )
             )
         )
-        add_library_action.triggered.connect(self.add_library)
+        add_library_action.triggered.connect(self.add_library_dialog)
 
-    def add_library(self):
+    def add_library_dialog(self):
         dialog = AddLibraryDialog(self)
-        dialog.exec()
+        dialog.show()
+        if dialog.exec() and dialog.edit.text():
+            self.lib_widget.add_library(LibraryWidget(dialog.edit.text()))

@@ -45,7 +45,7 @@ class LibraryWidget(QListWidgetItem):
         self.book_count: int = 0
 
 class AddLibraryDialog(QDialog):
-    def __init__(self, parent = None):
+    def __init__(self, parent):
         super().__init__(parent)
         self.setWindowTitle("Add Library")
         self.edit_layout: QHBoxLayout = QHBoxLayout()
