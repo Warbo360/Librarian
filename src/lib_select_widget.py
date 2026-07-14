@@ -1,33 +1,37 @@
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtWidgets import QDialog, QDialogButtonBox, QLineEdit, QListWidget, QPushButton, QTextEdit, QVBoxLayout, QListWidgetItem
+from PySide6.QtWidgets import QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QTextEdit, QVBoxLayout, QListWidgetItem, QWidget
 from book_viewer_widget import BookWidget
 
-# Will be alongside a viewgraphic widget that holds the books covers
+# Will be alongside another list widget that holds the books covers and titles
 # while this widget will hold a vertical collection of libraries that already
 # exist
-
-# Need to re-size so its takes up maybe 1/8 of the verical right side of the
-# screen but can be re-sized by the user
 
 class LibSelect(QListWidget):
     def __init__(self):
         super().__init__()
+
+        # Frame
         self.setAutoFillBackground(True)
         palette = self.palette()
         palette.setColor(QPalette.ColorRole.Window, QColor("blue"))
         self.setPalette(palette)
 
+        # Layout of the List Widget
         layout = QVBoxLayout()
         self.setLayout(layout)
 
+        # Dimensions and spacing of items in the widget
         self.setMaximumWidth(200)
         self.setSpacing(5)
 
+        # Signal for clicking on a particular library in the widget
         self.itemClicked.connect(self.on_library_click)
 
+    # Method for adding a library
     def add_library(self, lib_widget: LibraryWidget):
         self.insertItem(self.count() + 1, lib_widget)
 
+    # Method for setting currently selected library
     def on_library_click(self, library: LibraryWidget):
         self.currentItem().setSelected(False)
         library.setSelected(True)
@@ -38,26 +42,29 @@ class LibraryWidget(QListWidgetItem):
         super().__init__()
         self.setText(lib_title)
         self.book_list: list[BookWidget] = []
+        self.book_count: int = 0
 
 class AddLibraryDialog(QDialog):
     def __init__(self, parent = None):
         super().__init__(parent)
         self.setWindowTitle("Add Library")
+        self.edit_layout: QHBoxLayout = QHBoxLayout()
+        self.edit_label: QLabel = QLabel("Library Name")
+        self.edit = QLineEdit("", self)
+        self.edit_layout.addWidget(self.edit_label)
+        self.edit_layout.addWidget(self.edit)
+        self.edit_widget: QWidget = QWidget()
+        self.edit_widget.setLayout(self.edit_layout)
+
         buttons = (
             QDialogButtonBox.StandardButton.Ok |
             QDialogButtonBox.StandardButton.Close
         )
         self.buttonbox: QDialogButtonBox = QDialogButtonBox(buttons)
         self.buttonbox.accepted.connect(self.accept)
-        self.buttonbox.rejected.connect(self.rejected)
-        self.edit = QTextEdit("", documentTitle = "Library Name")
+        self.buttonbox.rejected.connect(self.reject)
+
         self.layout: QVBoxLayout = QVBoxLayout()
-        self.layout.addWidget(self.edit)
+        self.layout.addWidget(self.edit_widget)
         self.layout.addWidget(self.buttonbox)
         self.setLayout(self.layout)
-
-    def show_dialog(self):
-        self.exec()
-
-    def close_dialog(self):
-        self.close()

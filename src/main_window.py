@@ -1,9 +1,7 @@
-from PySide6.QtCore import QSize, Qt
-from PySide6.QtGui import QAction, QIcon
-from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QListWidgetItem, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import BookViewer, BookWidget
-import book_viewer_widget
-from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget
+from lib_select_widget import AddLibraryDialog, LibSelect
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
