@@ -68,9 +68,9 @@ class AddBookDialog(QDialog):
         self.layout.addWidget(self.buttonbox)
         self.setLayout(self.layout)
 
-class NoLibSelectDialog(QMessageBox):
+class NoLibSelectForBookMessage(QMessageBox):
     def __init__(self, parent: AddBookDialog | None = None):
-        super().__init__()
+        super().__init__(parent)
         self.setIcon(QMessageBox.Icon.Warning)
         self.setWindowTitle("No Selected Library")
         self.setText("Cannot add a book with no selected library")

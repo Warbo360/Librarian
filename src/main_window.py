@@ -1,7 +1,8 @@
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
-from book_viewer_widget import AddBookDialog, BookViewer, BookWidget, NoLibSelectDialog
-from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget
+from book_viewer_widget import AddBookDialog, BookViewer, BookWidget, NoLibSelectForBookMessage
+from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget, NoLibSelectForSaveMessage
+import pickle
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -50,6 +51,7 @@ class MainWindow(QMainWindow):
 
         # Menu bar and sub-menu actions signals
         exit_action: QAction = self.file_menu.addAction("Exit", self.close)
+        save_library_action: QAction = self.file_menu.addAction("Save current library")
         about_action: QAction = self.help_menu.addAction("About")
         add_book_action: QAction = self.edit_menu.addAction("Add Book")
         add_library_action: QAction = self.edit_menu.addAction("Add Library")
@@ -58,6 +60,7 @@ class MainWindow(QMainWindow):
         about_action.triggered.connect(lambda: self.about_message.show())
         add_book_action.triggered.connect(self.add_book_dialog)
         add_library_action.triggered.connect(self.add_library_dialog)
+        save_library_action.triggered.connect(self.save_selected_library)
 
     def add_library_dialog(self):
         dialog = AddLibraryDialog(self)
@@ -67,10 +70,15 @@ class MainWindow(QMainWindow):
 
     def add_book_dialog(self):
         if not self.lib_widget.currentItem():
-            dialog = NoLibSelectDialog().exec()
+            dialog = NoLibSelectForBookMessage().exec()
             return
         dialog = AddBookDialog(self)
         if (dialog.exec() and dialog.edit.text()):
             self.book_collection_widget.add_book(
                 BookWidget(dialog.edit.text(), "test_pics/test.jpg")
             )
+
+    def save_selected_library(self):
+        if not self.lib_widget.currentItem():
+            dialog = NoLibSelectForSaveMessage().exec()
+            return

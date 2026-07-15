@@ -1,5 +1,6 @@
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QPalette, QColor
-from PySide6.QtWidgets import QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QVBoxLayout, QListWidgetItem, QWidget
+from PySide6.QtWidgets import QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QMainWindow, QMessageBox, QVBoxLayout, QListWidgetItem, QWidget
 from book_viewer_widget import BookWidget
 
 # Will be alongside another list widget that holds the books covers and titles
@@ -73,3 +74,23 @@ class AddLibraryDialog(QDialog):
         self.layout.addWidget(self.edit_widget)
         self.layout.addWidget(self.buttonbox)
         self.setLayout(self.layout)
+
+class NoLibSelectForSaveMessage(QMessageBox):
+    def __init__(self, parent: QMainWindow | None = None):
+        super().__init__(parent)
+        self.setIcon(QMessageBox.Icon.Warning)
+        self.setWindowTitle("No Library Selected")
+        self.setText("No library selected for save operation")
+        self.setStandardButtons(QMessageBox.StandardButton.Close)
+        self.setParent(parent)
+        self.setWindowFlags(Qt.WindowType.WindowStaysOnTopHint)
+
+
+
+
+
+
+
+
+
+
