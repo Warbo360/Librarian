@@ -42,6 +42,15 @@ class BookWidget(QListWidgetItem):
             Qt.AlignmentFlag.AlignCenter
         )
         self.parent_lib = None
+        self.image_path = image_path
+
+    def to_dict(self) -> dict[str, str]:
+        book_dict: dict[str, str] = {
+            "class": "BookWidget",
+            "book_title": self.text(),
+            "image_path": self.image_path,
+        }
+        return book_dict
 
 class AddBookDialog(QDialog):
     def __init__(self, parent):
@@ -69,11 +78,10 @@ class AddBookDialog(QDialog):
         self.setLayout(self.layout)
 
 class NoLibSelectForBookMessage(QMessageBox):
-    def __init__(self, parent: AddBookDialog | None = None):
-        super().__init__(parent)
+    def __init__(self):
+        super().__init__()
         self.setIcon(QMessageBox.Icon.Warning)
         self.setWindowTitle("No Selected Library")
         self.setText("Cannot add a book with no selected library")
         self.setStandardButtons(QMessageBox.StandardButton.Close)
-        self.setParent(parent)
         self.setWindowFlags(Qt.WindowType.WindowStaysOnTopHint)

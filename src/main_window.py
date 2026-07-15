@@ -1,8 +1,8 @@
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
+from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import AddBookDialog, BookViewer, BookWidget, NoLibSelectForBookMessage
 from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget, NoLibSelectForSaveMessage
-import pickle
+import json
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -77,8 +77,14 @@ class MainWindow(QMainWindow):
             self.book_collection_widget.add_book(
                 BookWidget(dialog.edit.text(), "test_pics/test.jpg")
             )
+            self.lib_widget.selectedLibrary.add_book(
+                BookWidget(dialog.edit.text(), "test_pics/test.jpg")
+            )
 
     def save_selected_library(self):
         if not self.lib_widget.currentItem():
             dialog = NoLibSelectForSaveMessage().exec()
             return
+        print(self.lib_widget.selectedLibrary.book_list)
+        with open("test_save.json", "w") as file:
+            json.dump(self.lib_widget.selectedLibrary.to_dict(), file)

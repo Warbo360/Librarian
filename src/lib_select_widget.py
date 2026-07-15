@@ -11,6 +11,9 @@ class LibSelect(QListWidget):
     def __init__(self):
         super().__init__()
 
+        # Selected Library
+        self.selectedLibrary: LibraryWidget | None = None
+
         # Frame
         self.setAutoFillBackground(True)
         palette = self.palette()
@@ -37,6 +40,7 @@ class LibSelect(QListWidget):
         self.currentItem().setSelected(False)
         library.setSelected(True)
         self.setCurrentItem(library)
+        self.selectedLibrary = library
 
 class LibraryWidget(QListWidgetItem):
     def __init__(self, lib_title: str):
@@ -48,7 +52,19 @@ class LibraryWidget(QListWidgetItem):
     def add_book(self, book: BookWidget):
         if self.isSelected():
             self.book_list.append(book)
+            print(self.book_list)
             self.book_count += 1
+
+    def to_dict(self) -> dict[str, str | list[dict[str, str]]]:
+        children_books: list[dict[str, str]] = []
+        for book in self.book_list:
+            children_books.append(book.to_dict())
+        lib_dict: dict[str, str | list[dict[str, str]]] = {
+            "class": "LibraryWidget",
+            "lib_title": self.text(),
+            "children_books": children_books
+        }
+        return lib_dict
 
 class AddLibraryDialog(QDialog):
     def __init__(self, parent):
