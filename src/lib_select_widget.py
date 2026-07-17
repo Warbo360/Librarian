@@ -44,6 +44,16 @@ class LibSelect(QListWidget):
         self.setCurrentItem(library)
         self.selectedLibrary = library
 
+    def library_from_dict(self, library: dict[str, str | list[dict[str, str]]]) -> None:
+        lib_title = library["lib_title"]
+        child_library = LibraryWidget(lib_title)
+        self.add_library(child_library)
+        for book in library["children_books"]:
+            book_title = book["book_title"]
+            book_image = book["image_path"]
+            child_library.add_book(BookWidget(book_title, book_image))
+
+
 class LibraryWidget(QListWidgetItem):
     def __init__(self, lib_title: str):
         super().__init__()

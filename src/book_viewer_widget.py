@@ -41,7 +41,6 @@ class BookWidget(QListWidgetItem):
             Qt.AlignmentFlag.AlignBottom |
             Qt.AlignmentFlag.AlignCenter
         )
-        self.parent_lib = None
         self.image_path = image_path
 
     def to_dict(self) -> dict[str, str]:

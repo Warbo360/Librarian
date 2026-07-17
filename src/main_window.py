@@ -96,12 +96,26 @@ class MainWindow(QMainWindow):
             dialog = NoLibSelectForSaveMessage().exec()
             return
         with open("test_save.json", "w") as file:
+            library_list = []
             for library in self.lib_widget.libraryList:
                 if library:
-                    json.dump(library.to_dict(), file)
+                    library_list.append(library.to_dict())
+            json.dump(library_list, file)
 
     def load_libraries(self):
         with open("test_save.json", "r", encoding = "utf-8") as file:
             libraries = json.load(file)
-            print(libraries)
-            print(type(libraries))
+            for library in libraries:
+                self.lib_widget.library_from_dict(library)
+
+
+
+
+
+
+
+
+
+
+
+
