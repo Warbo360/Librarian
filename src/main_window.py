@@ -1,8 +1,10 @@
+from os.path import isfile
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
 from book_viewer_widget import AddBookDialog, BookViewer, BookWidget, NoLibSelectForBookMessage
 from lib_select_widget import AddLibraryDialog, LibSelect, LibraryWidget, NoLibSelectForSaveMessage
 import json
+from pathlib import Path
 
 class MainWindow(QMainWindow):
     def __init__(self, central_widget: QWidget | None = None):
@@ -103,10 +105,13 @@ class MainWindow(QMainWindow):
             json.dump(library_list, file)
 
     def load_libraries(self):
-        with open("test_save.json", "r", encoding = "utf-8") as file:
-            libraries = json.load(file)
-            for library in libraries:
-                self.lib_widget.library_from_dict(library)
+        if Path("test_save.json").is_file():
+            with open("test_save.json", "r", encoding = "utf-8") as file:
+                    libraries = json.load(file)
+                    for library in libraries:
+                        print(library)
+                        self.lib_widget.library_from_dict(library)
+
 
 
 

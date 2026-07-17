@@ -47,12 +47,12 @@ class LibSelect(QListWidget):
         self.selectedLibrary = library
 
     def library_from_dict(self, library: dict[str, str | list[dict[str, str]]]) -> None:
-        lib_title = library["lib_title"]
-        child_library = LibraryWidget(lib_title)
+        lib_title: str = library["lib_title"]
+        child_library: LibraryWidget = LibraryWidget(lib_title)
         self.add_library(child_library)
         for book in library["children_books"]:
-            book_title = book["book_title"]
-            book_image = book["image_path"]
+            book_title: str = book["book_title"]
+            book_image: str = book["image_path"]
             child_library.add_book(BookWidget(book_title, book_image))
 
 
