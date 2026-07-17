@@ -24,9 +24,23 @@ class BookViewer(QListWidget):
         self.setWordWrap(True)
         self.setIconSize(QSize(100, 130))
         self.setSpacing(50)
+        self.books: list[BookWidget | None] = []
 
     def add_book(self, book_item: BookWidget):
         self.addItem(book_item)
+        self.books.append(book_item)
+
+    def remove_book(self, book_item: BookWidget):
+        self.removeItemWidget(book_item)
+        self.books.remove(book_item)
+
+    def remove_all_books(self):
+        for book in self.books:
+            self.remove_book(book)
+
+    def add_books(self, book_list: list[BookWidget]):
+        for book in book_list:
+            self.add_book(book)
 
 class BookWidget(QListWidgetItem):
     def __init__(

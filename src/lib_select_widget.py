@@ -39,6 +39,8 @@ class LibSelect(QListWidget):
 
     # Method for setting currently selected library
     def on_library_click(self, library: LibraryWidget):
+        if self.selectedLibrary == library:
+            return
         self.currentItem().setSelected(False)
         library.setSelected(True)
         self.setCurrentItem(library)
