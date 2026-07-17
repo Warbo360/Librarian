@@ -29,8 +29,6 @@ class LibSelect(QListWidget):
         self.setMaximumWidth(200)
         self.setSpacing(5)
 
-        # Signal for clicking on a particular library in the widget
-        self.itemClicked.connect(self.on_library_click)
 
     # Method for adding a library
     def add_library(self, lib_widget: LibraryWidget):
@@ -38,13 +36,14 @@ class LibSelect(QListWidget):
         self.libraryList.append(lib_widget)
 
     # Method for setting currently selected library
-    def on_library_click(self, library: LibraryWidget):
+    def on_library_click(self, library: LibraryWidget) -> bool:
         if self.selectedLibrary == library:
-            return
+            return False
         self.currentItem().setSelected(False)
         library.setSelected(True)
         self.setCurrentItem(library)
         self.selectedLibrary = library
+        return True
 
     def library_from_dict(self, library: dict[str, str | list[dict[str, str]]]) -> None:
         lib_title: str = library["lib_title"]

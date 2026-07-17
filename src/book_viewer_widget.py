@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (
     QDialogButtonBox, QMessageBox, QWidget, QVBoxLayout
 )
 
+
 class BookViewer(QListWidget):
     def __init__(self):
         super().__init__()

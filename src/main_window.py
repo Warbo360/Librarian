@@ -1,3 +1,4 @@
+from ctypes import LibraryLoader
 from os.path import isfile
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QMainWindow, QMenu, QMenuBar, QMessageBox, QStatusBar, QWidget
@@ -65,6 +66,12 @@ class MainWindow(QMainWindow):
         add_library_action.triggered.connect(self.add_library_dialog)
         save_library_action.triggered.connect(self.save_selected_library)
         save_libraries_action.triggered.connect(self.save_all_libraries)
+        # self.lib_widget.clicked.connect(pass)
+
+        # Signal for clicking on a particular library in the widget
+        self.lib_widget.itemClicked.connect(self.lib_widget.on_library_click)
+        self.lib_widget.itemClicked.connect(self.redraw_book_view)
+        self.lib_widget.itemClicked.connect(lambda: print("here!"))
 
     def add_library_dialog(self):
         dialog = AddLibraryDialog(self)
@@ -111,6 +118,18 @@ class MainWindow(QMainWindow):
                     for library in libraries:
                         print(library)
                         self.lib_widget.library_from_dict(library)
+
+    def redraw_book_view(self):
+        if self.lib_widget.selectedLibrary:
+            print("This Library exists")
+            if self.lib_widget.selectedLibrary.book_list:
+                print("This library has a book list")
+                print(self.book_collection_widget.books)
+                print(self.lib_widget.selectedLibrary.book_list)
+                self.book_collection_widget.remove_all_books()
+                self.book_collection_widget.add_books(
+                    self.lib_widget.selectedLibrary.book_list
+                )
 
 
 
