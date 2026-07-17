@@ -13,6 +13,7 @@ class LibSelect(QListWidget):
 
         # Selected Library
         self.selectedLibrary: LibraryWidget | None = None
+        self.libraryList: list[LibraryWidget | None] = []
 
         # Frame
         self.setAutoFillBackground(True)
@@ -34,6 +35,7 @@ class LibSelect(QListWidget):
     # Method for adding a library
     def add_library(self, lib_widget: LibraryWidget):
         self.insertItem(self.count() + 1, lib_widget)
+        self.libraryList.append(lib_widget)
 
     # Method for setting currently selected library
     def on_library_click(self, library: LibraryWidget):

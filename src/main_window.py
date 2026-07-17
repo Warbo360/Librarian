@@ -52,6 +52,7 @@ class MainWindow(QMainWindow):
         # Menu bar and sub-menu actions signals
         exit_action: QAction = self.file_menu.addAction("Exit", self.close)
         save_library_action: QAction = self.file_menu.addAction("Save current library")
+        save_libraries_action: QAction = self.file_menu.addAction("Save all libraries")
         about_action: QAction = self.help_menu.addAction("About")
         add_book_action: QAction = self.edit_menu.addAction("Add Book")
         add_library_action: QAction = self.edit_menu.addAction("Add Library")
@@ -61,6 +62,7 @@ class MainWindow(QMainWindow):
         add_book_action.triggered.connect(self.add_book_dialog)
         add_library_action.triggered.connect(self.add_library_dialog)
         save_library_action.triggered.connect(self.save_selected_library)
+        save_libraries_action.triggered.connect(self.save_all_libraries)
 
     def add_library_dialog(self):
         dialog = AddLibraryDialog(self)
@@ -69,7 +71,7 @@ class MainWindow(QMainWindow):
             self.lib_widget.add_library(LibraryWidget(dialog.edit.text()))
 
     def add_book_dialog(self):
-        if not self.lib_widget.currentItem():
+        if not self.lib_widget.selectedLibrary:
             dialog = NoLibSelectForBookMessage().exec()
             return
         dialog = AddBookDialog(self)
@@ -82,9 +84,24 @@ class MainWindow(QMainWindow):
             )
 
     def save_selected_library(self):
-        if not self.lib_widget.currentItem():
+        if not self.lib_widget.selectedLibrary:
             dialog = NoLibSelectForSaveMessage().exec()
             return
         print(self.lib_widget.selectedLibrary.book_list)
         with open("test_save.json", "w") as file:
             json.dump(self.lib_widget.selectedLibrary.to_dict(), file)
+
+    def save_all_libraries(self):
+        if not self.lib_widget.libraryList:
+            dialog = NoLibSelectForSaveMessage().exec()
+            return
+        with open("test_save.json", "w") as file:
+            for library in self.lib_widget.libraryList:
+                if library:
+                    json.dump(library.to_dict(), file)
+
+    def load_libraries(self):
+        with open("test_save.json", "r", encoding = "utf-8") as file:
+            libraries = json.load(file)
+            print(libraries)
+            print(type(libraries))

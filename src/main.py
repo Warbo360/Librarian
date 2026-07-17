@@ -13,5 +13,6 @@ if __name__ == "__main__":
 
     main_window = MainWindow()
     main_window.showMaximized()
+    main_window.load_libraries()
 
     sys.exit(app.exec())
