@@ -35,3 +35,6 @@ class TestBookToDict(unittest.TestCase):
                 "author": "Fake Author"
             }
         )
+
+if __name__ == "__main__":
+    unittest.main()
