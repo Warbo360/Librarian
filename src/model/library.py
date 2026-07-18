@@ -1,4 +1,3 @@
-import json
 from .book import Book
 
 class Library:
@@ -7,14 +6,16 @@ class Library:
         self.name: str = name
         self.books: list[Book] = books
 
-    def to_json(self) -> None:
-        with open("test_save.json", "w") as file:
-            json.dump(self.__dict__, file)
+    def to_dict(self) -> dict[str, str | list[dict[str, str | None]]]:
+        return {
+            "name": self.name,
+            "books": [book.to_dict() for book in self.books]
+        }
 
-    def from_json(self) -> object:
-        with open("test_save.json", "r") as file:
-            libraries: object = json.load(file)
-        return libraries
+    @classmethod
+    def from_dict(cls, data):
+        nested_books = [Book.from_dict(book_data) for book_data in data["books"]]
+        return cls(name = data["name"], books = nested_books)
 
     def __str__(self) -> str:
         return_string: str = ""
