@@ -25,7 +25,7 @@ class Book:
         }
 
     @classmethod
-    def from_dict(cls, data) -> Book:
+    def from_dict(cls, data: dict) -> Book:
         return cls(
             title = data["title"],
             image_path = data["image_path"],

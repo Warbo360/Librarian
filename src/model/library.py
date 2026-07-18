@@ -16,9 +16,9 @@ class Library:
         return lib_dict
 
     @classmethod
-    def from_dict(cls, data):
+    def from_dict(cls, data: dict) -> Library:
         if data["books"]:
-            nested_books = [Book.from_dict(book_data) for book_data in data["books"]]
+            nested_books: list[Book] = [Book.from_dict(book_data) for book_data in data["books"]]
             return cls(name = data["name"], books = nested_books)
         return cls(name= data["name"], books = None)
 
