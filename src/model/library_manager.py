@@ -5,14 +5,13 @@ class LibManager:
         self.libraries = libraries
 
     def __str__(self) -> str:
-        return_string: str = "\n\n+====== Start of this set of libraries======+\n\n"
+        return_string: str = "\n\n+------ Start of this set of libraries ------+\n\n"
         if self.libraries:
             for library in self.libraries:
                 return_string = return_string + (
                     f"{str(library)}\n"
                 )
             return return_string + (
-                "|                                          |\n"
                 "+------ End of this set of libraries ------+\n\n"
             )
         return f"\n| ====== Empty Library Manager ====== |\n"
