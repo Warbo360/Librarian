@@ -1,4 +1,5 @@
 from .library import Library
+import json
 
 class LibManager:
     def __init__(self, libraries: list[Library] | None = None):
@@ -28,3 +29,11 @@ class LibManager:
             nest_libraries: list[Library] = [Library.from_dict(lib_data) for lib_data in data["libraries"]]
             return cls(nest_libraries)
         return cls()
+
+    def save_to_json(self, file_name: str) -> None:
+        with open(file_name, "w") as file:
+            json.dump(self.to_dict(), file)
+
+    def load_from_json(self, file_name: str) -> LibManager:
+        with open(file_name, "r") as file:
+            return LibManager.from_dict(json.load(file))
