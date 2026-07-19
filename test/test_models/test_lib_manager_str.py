@@ -8,7 +8,7 @@ class TestLibManagerStr(unittest.TestCase):
         lib_man = LibManager()
         self.assertEqual(
             str(lib_man),
-            "Empty Library Manager"
+            "\n| ====== Empty Library Manager ====== |\n"
         )
 
     def test_filled_manager(self):
@@ -17,7 +17,12 @@ class TestLibManagerStr(unittest.TestCase):
         lib_man = LibManager([lib1])
         self.assertEqual(
             str(lib_man),
-            """lib1:\n  - book1: path/to/image, None, None\n\n"""
+            (
+                f"\n\n+------ Start of this set of libraries ------+\n\n"
+                f"lib1:\n"
+                f"  - book1: path/to/image, None, None\n"
+                f"\n+------ End of this set of libraries ------+\n\n"
+            )
         )
 
 
