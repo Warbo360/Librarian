@@ -8,10 +8,12 @@ class BookViewModel(QObject):
     title_changed: Signal = Signal(str)
     author_changed: Signal = Signal(str)
     isbn_changed: Signal = Signal(str)
+    open_detail_window_menu: Signal = Signal(dict)
 
     def __init__(self, book_model: Book):
         super().__init__()
         self.book: Book = book_model
+
 
     @Property(str, notify = title_changed)
     def title(self) -> str:
@@ -29,10 +31,15 @@ class BookViewModel(QObject):
             return self.book.isbn
         return "N/A"
 
-    @Property(QPixmap, notify = image_changed)
-    def image(self) -> QPixmap:
-        return QPixmap(self.book.image_path)
+    @Property(str, notify = image_changed)
+    def image_path(self) -> str:
+        return self.book.image_path
 
-    @Slot()
-    def handle_title_change(self):
-        pass
+    # TODO: implement what happens in the model when the title changes
+    # Takes the text being changed by whatever the emitter is does not care
+    # what element necassarily
+    @Slot(str)
+    def handle_title_change(self, text: str):
+        self.book.title = text
+
+
