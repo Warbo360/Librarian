@@ -29,6 +29,10 @@ class BookViewModel(QObject):
             return self.book.isbn
         return "N/A"
 
+    @Property(QPixmap, notify = image_changed)
+    def image(self) -> QPixmap:
+        return QPixmap(self.book.image_path)
+
     @Slot()
     def handle_title_change(self):
         pass
