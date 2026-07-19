@@ -1,6 +1,6 @@
 import unittest
 from src.model.book import Book
-from src.viewmodels.book_view_model import BookViewModel
+from src.view_models.book_view_model import BookViewModel
 
 class TestBookViewModelGetTitle(unittest.TestCase):
     def test_get_title(self):
