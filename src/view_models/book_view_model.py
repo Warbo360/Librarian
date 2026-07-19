@@ -18,8 +18,16 @@ class BookViewModel(QObject):
         return self.book.title
 
     @Property(str, notify = author_changed)
-    def author(self) ->str | None:
-        return self.book.author
+    def author(self) -> str:
+        if self.book.author:
+            return self.book.author
+        return "N/A"
+
+    @Property(str, notify = isbn_changed)
+    def isbn(self) -> str:
+        if self.book.isbn:
+            return self.book.isbn
+        return "N/A"
 
     @Slot()
     def handle_title_change(self):
