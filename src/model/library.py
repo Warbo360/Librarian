@@ -27,5 +27,5 @@ class Library:
         return_string = return_string + f"{self.name}:\n"
         if self.books:
             for book in self.books:
-                return_string = return_string + f"  - {book}\n"
+                return_string = return_string + f"  - {str(book)}\n"
         return return_string

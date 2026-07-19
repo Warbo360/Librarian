@@ -1,5 +1,5 @@
 import unittest
-from src.model import Book
+from src.model.book import Book
 
 class TestBookToDict(unittest.TestCase):
     def test_save_to_json(self):

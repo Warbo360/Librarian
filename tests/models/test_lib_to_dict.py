@@ -1,5 +1,6 @@
 import unittest
-from src.model import Library, Book
+from src.model.library import Library
+from src.model.book import Book
 
 class TestLibToDict(unittest.TestCase):
     def test_empty_lib_to_dict(self):

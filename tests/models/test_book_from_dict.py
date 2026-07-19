@@ -1,5 +1,5 @@
 import unittest
-from src.model import Book
+from src.model.book import Book
 
 class TestBookFromDict(unittest.TestCase):
     def test_book_from_dict(self):
