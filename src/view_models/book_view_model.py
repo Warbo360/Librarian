@@ -1,4 +1,4 @@
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import Property, QObject, Signal, Slot
 from PySide6.QtGui import QPixmap
 from src.model import Book
 
@@ -13,10 +13,14 @@ class BookViewModel(QObject):
         super().__init__()
         self.book: Book = book_model
 
-    @property
+    @Property(str, notify = title_changed)
     def title(self) -> str:
         return self.book.title
 
-    @property
+    @Property(str, notify = author_changed)
     def author(self) ->str | None:
         return self.book.author
+
+    @Slot()
+    def handle_title_change(self):
+        pass
