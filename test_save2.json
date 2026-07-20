@@ -1,0 +1,1 @@
+{"libraries": {"lib1": {"name": "lib1", "books": [{"title": "book1", "image_path": "path/to/image", "isbn": null, "author": null}, {"title": "book2", "image_path": "path/to/image", "isbn": "123", "author": "Fake Author Here"}]}}}

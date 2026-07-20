@@ -1,10 +1,13 @@
 from PySide6.QtCore import Property, QObject, Signal, Slot
-from PySide6.QtGui import QPixmap
 from src.model import Book
 
-class BookViewModel(QObject):
+# NOTE: View Model for a popup menu for when a given book is double clicked,
+# should display the associated data of the book in a user freindly format but
+# also allow editing of book information optionally as well
 
-    image_changed: Signal = Signal(QPixmap)
+class EditBookViewModel(QObject):
+
+    image_changed: Signal = Signal(str)
     title_changed: Signal = Signal(str)
     author_changed: Signal = Signal(str)
     isbn_changed: Signal = Signal(str)
@@ -35,9 +38,10 @@ class BookViewModel(QObject):
     def image_path(self) -> str:
         return self.book.image_path
 
-    # TODO: implement what happens in the model when the title changes
-    # Takes the text being changed by whatever the emitter is does not care
-    # what element necassarily
+    # NOTE: How Slots for the view model should work in general, can add logic
+    # that checks for other internal stat (like if we added a submit button)
+    # but in general how it should work
+
     @Slot(str)
     def handle_title_change(self, text: str):
         self.book.title = text
