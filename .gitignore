@@ -14,3 +14,4 @@ src/test_save.json
 
 # Editing Sessions
 *.vim
+my_*
