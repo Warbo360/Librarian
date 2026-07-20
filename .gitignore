@@ -11,3 +11,6 @@ wheels/
 
 # Test Generated JSON
 src/test_save.json
+
+# Editing Sessions
+*.vim
