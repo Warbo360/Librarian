@@ -2,9 +2,33 @@ from .book import Book
 
 class Library:
 
-    def __init__(self, name: str, books: list[Book] | None = None):
+    def __init__(self, lib_id: str, name: str):
+        self.lib_id: str = lib_id
         self.name: str = name
-        self.books: list[Book] = books if books is not None else []
+        self.books: dict[str, Book]
+
+    def add_book(self, book: Book) -> None:
+        self.books[book.book_id] = book
+
+    def add_books(self, books: list [Book]) -> None:
+        for book in books:
+            self.add_book(book)
+
+    def get_book(self, book: Book) -> Book | None:
+        if self.books[book.book_id]:
+            return self.books[book.book_id]
+        return None
+
+    def remove_book(self, book: Book) -> Book | None:
+        self.books.pop(book.book_id, None)
+
+    def remove_books(self, books: list[Book]) -> list[Book] | None:
+        book_list: list[Book] = []
+        for book in books:
+            if book.book_id in self.books:
+                popped_book: Book = self.books.pop(book.book_id)
+                book_list.append(popped_book)
+        return book_list
 
     def to_dict(self) -> dict[str, str | list[dict[str, str | None]]]:
         lib_dict: dict = {}
