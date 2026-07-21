@@ -1,40 +1,48 @@
 import unittest
-from src.model.book import Book
+from src.model import Book
 
 class TestBookToDict(unittest.TestCase):
-    def test_save_to_json(self):
+    def test_to_dict_all_optional_none(self):
         book1 = Book(
-            "Book 1",
-            "image/to/path",
+            "BOOK-a1b2c3d4",
+            "Book Title Here",
+            "path/to/image",
+            None,
+            None,
             None,
             None
         )
-        self.assertEqual(
-            book1.to_dict(),
-            {
-                "title": "Book 1",
-                "image_path": "image/to/path",
-                "isbn": None,
-                "author": None
-            }
-        )
+        book_dict = {
+            "book_id": "BOOK-a1b2c3d4",
+            "title": "Book Title Here",
+            "image_path": "path/to/image",
+            "isbn": None,
+            "author": None,
+            "page_count": None,
+            "genres": None
+        }
+        self.assertEqual(book1.to_dict(), book_dict)
 
-    def test_save_to_json_non_none(self):
+    def test_to_dict_all_optional_set(self):
         book1 = Book(
-            "Book 1",
-            "image/to/path",
-            "123",
-            "Fake Author"
+            "BOOK-a1b2c3d4",
+            "Book Title Here",
+            "path/to/image",
+            "123-4-56-789012-3",
+            "Fake Author",
+            100,
+            {"Fantasy, Romance"}
         )
-        self.assertEqual(
-            book1.to_dict(),
-            {
-                "title": "Book 1",
-                "image_path": "image/to/path",
-                "isbn": "123",
-                "author": "Fake Author"
-            }
-        )
+        book_dict = {
+            "book_id": "BOOK-a1b2c3d4",
+            "title": "Book Title Here",
+            "image_path": "path/to/image",
+            "isbn": "123-4-56-789012-3",
+            "author": "Fake Author",
+            "page_count": 100,
+            "genres": ['fantasy, romance']
+        }
+        self.assertEqual(book1.to_dict(), book_dict)
 
 if __name__ == "__main__":
     unittest.main()

@@ -44,7 +44,7 @@ class TestBookStr(unittest.TestCase):
                 f"Author: Fake Author, "
                 f"ISBN: 123-4-56-789012-3, "
                 f"Page Count: 100, "
-                f"Genres: {\}\, "
+                f"Genres: ['fantasy, romance'], "
                 f"Image File: path/to/image"
             ),
             "==== Book strings are not equal ===="

@@ -16,7 +16,7 @@ class Book:
             self.image_path: str = image_path
             self.isbn: str | None = isbn
             self.page_count: int | None = page_count
-            self.genres: set[str] | None = genres if not None else set()
+            self.genres: set[str] | None = {s.lower() for s in genres} if genres else set()
 
     def __str__(self) -> str:
         return (
@@ -25,7 +25,7 @@ class Book:
             f"Author: {self.author}, "
             f"ISBN: {self.isbn}, "
             f"Page Count: {self.page_count}, "
-            f"Genres: {self.genres}, "
+            f"Genres: {sorted(list(self.genres)) if self.genres else None}, "
             f"Image File: {self.image_path}"
         )
 
@@ -37,10 +37,10 @@ class Book:
             f"author={self.author!r}, "
             f"isbn={self.isbn!r}), "
             f"page count={self.page_count}), "
-            f"genres={self.genres!r}"
+            f"genres={sorted(list(self.genres)) if self.genres else None}"
         )
 
-    def to_dict(self) -> dict[str, str | set | int | None]:
+    def to_dict(self) -> dict[str, str | list[str] | int | None]:
         return {
             "book_id": self.book_id,
             "title": self.title,
@@ -48,7 +48,7 @@ class Book:
             "isbn": self.isbn,
             "author": self.author,
             "page_count": self.page_count,
-            "genres": self.genres
+            "genres": list(self.genres) if self.genres else None
         }
 
     @classmethod
@@ -60,5 +60,5 @@ class Book:
             isbn = data["isbn"],
             author = data["author"],
             page_count = data["page_count"],
-            genres = data["genres"]
+            genres = set(data["genres"]) if data.get("genres") is not None else set()
         )
