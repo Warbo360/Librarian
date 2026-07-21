@@ -1,34 +1,64 @@
-
 class Book:
 
     def __init__(
         self,
+        book_id: str,
         title: str,
         image_path: str,
         isbn: str | None = None,
-        author: str | None = None
+        author: str | None = None,
+        page_count: int | None = None,
+        genres: set[str] | None = None
     ) -> None:
+            self.book_id: str = book_id
             self.title: str = title
             self.author: str | None = author
             self.image_path: str = image_path
             self.isbn: str | None = isbn
+            self.page_count: int | None = page_count
+            self.genres: set[str] | None = genres if not None else set()
 
     def __str__(self) -> str:
-        return f"{self.title}: {self.image_path}, {self.isbn}, {self.author}"
+        return (
+            f"Book ID: {self.book_id}, "
+            f"Title: {self.title}, "
+            f"Author: {self.author}, "
+            f"ISBN: {self.isbn}, "
+            f"Page Count: {self.page_count}, "
+            f"Genres: {self.genres}, "
+            f"Image File: {self.image_path}"
+        )
 
-    def to_dict(self) -> dict[str, str | None]:
+    def __repr__(self) -> str:
+        return (
+            f"{type(self).__name__}"
+            f"(id={self.book_id!r}, "
+            f"title={self.title!r}, "
+            f"author={self.author!r}, "
+            f"isbn={self.isbn!r}), "
+            f"page count={self.page_count}), "
+            f"genres={self.genres!r}"
+        )
+
+    def to_dict(self) -> dict[str, str | set | int | None]:
         return {
+            "book_id": self.book_id,
             "title": self.title,
             "image_path": self.image_path,
             "isbn": self.isbn,
-            "author": self.author
+            "author": self.author,
+            "page_count": self.page_count,
+            "genres": self.genres
         }
 
     @classmethod
     def from_dict(cls, data: dict) -> Book:
         return cls(
+            book_id = data["book_id"],
             title = data["title"],
             image_path = data["image_path"],
             isbn = data["isbn"],
-            author = data["author"]
+            author = data["author"],
+            page_count = data["page_count"],
+            genres = data["genres"]
         )
