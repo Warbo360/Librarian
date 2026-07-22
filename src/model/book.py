@@ -30,14 +30,15 @@ class Book:
         )
 
     def __repr__(self) -> str:
+        genre_list: list[str] | None = sorted(self.genres) if self.genres else None
         return (
-            f"{type(self).__name__}"
-            f"(id={self.book_id!r}, "
+            f"{type(self).__name__}("
+            f"book_id={self.book_id!r}, "
             f"title={self.title!r}, "
             f"author={self.author!r}, "
-            f"isbn={self.isbn!r}), "
-            f"page count={self.page_count}), "
-            f"genres={sorted(list(self.genres)) if self.genres else None}"
+            f"isbn={self.isbn!r}, "
+            f"page_count={self.page_count!r}, "
+            f"genres={genre_list!r})"
         )
 
     def to_dict(self) -> dict[str, str | list[str] | int | None]:

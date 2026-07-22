@@ -16,12 +16,12 @@ class TestBookStr(unittest.TestCase):
             repr(book1),
             (
                 f"Book"
-                f"(id='BOOK-a1b2c3d4', "
+                f"(book_id='BOOK-a1b2c3d4', "
                 f"title='Book Title Here', "
                 f"author=None, "
-                f"isbn=None), "
-                f"page count=None), "
-                f"genres=None"
+                f"isbn=None, "
+                f"page_count=None, "
+                f"genres=None)"
             ),
             "==== Book strings are not equal ===="
         )
@@ -40,12 +40,12 @@ class TestBookStr(unittest.TestCase):
             repr(book1),
             (
                 f"Book"
-                f"(id='BOOK-a1b2c3d4', "
+                f"(book_id='BOOK-a1b2c3d4', "
                 f"title='Book Title Here', "
                 f"author='Fake Author', "
-                f"isbn='123-4-56-789012-3'), "
-                f"page count=100), "
-                f"genres=['fantasy, romance']"
+                f"isbn='123-4-56-789012-3', "
+                f"page_count=100, "
+                f"genres=['fantasy, romance'])"
             ),
             "==== Book strings are not equal ===="
         )
