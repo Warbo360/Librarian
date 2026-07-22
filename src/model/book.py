@@ -25,7 +25,7 @@ class Book:
             f"Author: {self.author}, "
             f"ISBN: {self.isbn}, "
             f"Page Count: {self.page_count}, "
-            f"Genres: {sorted(list(self.genres)) if self.genres else None}, "
+            f"Genres: {sorted(self.genres) if self.genres else None}, "
             f"Image File: {self.image_path}"
         )
 

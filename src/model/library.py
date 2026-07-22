@@ -1,11 +1,14 @@
 from .book import Book
+from typing import Any
 
 class Library:
 
-    def __init__(self, lib_id: str, name: str):
+    # NOTE: Books are stored in dicts with book id as the key string to the rest of the book
+
+    def __init__(self, lib_id: str, name: str, books: list[Book] | None = None):
         self.lib_id: str = lib_id
         self.name: str = name
-        self.books: dict[str, Book]
+        self.books: dict[str, Book] = {book.book_id: book for book in books} if books else {}
 
     def add_book(self, book: Book) -> None:
         self.books[book.book_id] = book
@@ -30,27 +33,27 @@ class Library:
                 book_list.append(popped_book)
         return book_list
 
-    def to_dict(self) -> dict[str, str | list[dict[str, str | None]]]:
-        lib_dict: dict = {}
-        lib_dict["name"] = self.name
-        if self.books:
-            lib_dict["books"] = [book.to_dict() for book in self.books]
-        else:
-            lib_dict["books"] = None
+    def to_dict(self) -> dict[str, Any]:
+        lib_dict: dict = {"lib_id": self.lib_id, "lib_name": self.name}
+        lib_dict["books"] = [self.books[book].to_dict() for book in self.books] if self.books else None
         return lib_dict
 
     @classmethod
     def from_dict(cls, data: dict) -> Library:
-        books_data: list | None = data.get("books")
-        if books_data:
-            nested_books: list[Book] = [Book.from_dict(book_data) for book_data in books_data]
-            return cls(name = data["name"], books = nested_books)
-        return cls(name = data["name"], books = None)
+        id: str = data["lib_id"]
+        name: str = data["lib_name"]
+        raw_books: list | None = data.get("books")
+        books = [Book.from_dict(book) for book in raw_books] if raw_books else []
+        return cls(id, name, books)
 
     def __str__(self) -> str:
-        return_string: str = ""
-        return_string = return_string + f"{self.name}:\n"
-        if self.books:
-            for book in self.books:
-                return_string = return_string + f"  - {str(book)}\n"
-        return return_string
+        book_str = "\n".join(f" - {str(book)}" for book in self.books.values())
+        return (
+            f"\nLibrary ID: {self.lib_id}\n"
+            f"Library Name: {self.name}\n"
+            f"Books:\n{book_str}"
+        )
+
+    def __repr__(self) -> str:
+        book_list: list =  list(self.books.values())
+        return f"Library(lib_id={self.lib_id!r}, name={self.name!r}, books={book_list!r})"
