@@ -12,6 +12,11 @@ class Book:
         genres: set[str] | None = None,
         book_id: str | None = None
     ) -> None:
+
+            if isbn is not None:
+                if not self.valid_isbn(isbn):
+                    raise ValueError(f"Invalid ISBN format or chechsum: '{isbn}'")
+
             self.book_id: str = book_id if book_id else f"BOOK-{uuid.uuid4().hex[:8]}"
             self.title: str = title
             self.author: str | None = author
@@ -65,3 +70,33 @@ class Book:
             page_count = data["page_count"],
             genres = set(data["genres"]) if data.get("genres") is not None else set()
         )
+
+    @staticmethod
+    def valid_isbn(isbn: str) -> bool:
+
+        if len(isbn) == 10:
+            if isbn[0:9].isnumeric() and (isbn[-1].lower() == "x" or isbn[-1].lower().isnumeric()):
+                isbn10_sum = 0
+                if isbn[-1].lower() == "x":
+                    isbn10_sum = 10
+                else:
+                    isbn10_sum = int(isbn[-1])
+                for i in range(9):
+                    isbn10_sum += (int(isbn[i]) * (10 - i))
+                if isbn10_sum % 11 == 0:
+                    return True
+            return False
+
+        # TODO: Finished this isbn validation step, then write tests for this please
+        elif len(isbn) == 13:
+            pass
+        return False
+
+
+
+
+
+
+
+
+
