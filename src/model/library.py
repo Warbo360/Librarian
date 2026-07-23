@@ -18,12 +18,10 @@ class Library:
             self.add_book(book)
 
     def get_book(self, book: Book) -> Book | None:
-        if self.books[book.book_id]:
-            return self.books[book.book_id]
-        return None
+        return self.books.get(book.book_id)
 
     def remove_book(self, book: Book) -> Book | None:
-        self.books.pop(book.book_id, None)
+        return self.books.pop(book.book_id, None)
 
     def remove_books(self, books: list[Book]) -> list[Book] | None:
         book_list: list[Book] = []
@@ -35,7 +33,7 @@ class Library:
 
     def to_dict(self) -> dict[str, Any]:
         lib_dict: dict = {"lib_id": self.lib_id, "lib_name": self.name}
-        lib_dict["books"] = [self.books[book].to_dict() for book in self.books] if self.books else None
+        lib_dict["books"] = [book.to_dict() for book in self.books.values()] if self.books else None
         return lib_dict
 
     @classmethod
@@ -47,7 +45,7 @@ class Library:
         return cls(id, name, books)
 
     def __str__(self) -> str:
-        book_str = "\n".join(f" - {str(book)}" for book in self.books.values())
+        book_str = "\n".join(f" - {str(book)}" for book in self.books.values()) if self.books else " - None"
         return (
             f"\nLibrary ID: {self.lib_id}\n"
             f"Library Name: {self.name}\n"
