@@ -13,8 +13,8 @@ class TestLibraryStr(unittest.TestCase):
             "BOOK-a1b2c3d4"
         )
         lib1 = Library(
-            "LIBRARY-a1b2c3d4",
             "Library Name",
+            "LIBRARY-a1b2c3d4",
             [book1]
         )
         self.assertEqual(

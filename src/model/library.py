@@ -1,13 +1,14 @@
 from .book import Book
 from typing import Any
+import uuid
 
 class Library:
 
     # NOTE: Books are stored in dicts with book id as the key string to the rest of the book
 
-    def __init__(self, lib_id: str, name: str, books: list[Book] | None = None):
-        self.lib_id: str = lib_id
+    def __init__(self, name: str, lib_id: str | None = None, books: list[Book] | None = None):
         self.name: str = name
+        self.lib_id: str = lib_id if lib_id else f"LIBRARY-{uuid.uuid4().hex[:8]}"
         self.books: dict[str, Book] = {book.book_id: book for book in books} if books else {}
 
     def add_book(self, book: Book) -> None:
