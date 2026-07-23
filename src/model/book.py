@@ -1,16 +1,18 @@
+import uuid
+
 class Book:
 
     def __init__(
         self,
-        book_id: str,
         title: str,
         image_path: str,
         isbn: str | None = None,
         author: str | None = None,
         page_count: int | None = None,
-        genres: set[str] | None = None
+        genres: set[str] | None = None,
+        book_id: str | None = None
     ) -> None:
-            self.book_id: str = book_id
+            self.book_id: str = book_id if book_id else f"BOOK-{uuid.uuid4().hex[:8]}"
             self.title: str = title
             self.author: str | None = author
             self.image_path: str = image_path
