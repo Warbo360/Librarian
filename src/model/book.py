@@ -26,11 +26,19 @@ class Book:
             self.genres: set[str] | None = {s.lower() for s in genres} if genres else set()
 
     def __str__(self) -> str:
+        isbn_str: str = ""
+        if self.isbn:
+            if len(self.isbn) == 10:
+                isbn_str = f"{self.isbn[0]}-{self.isbn[1:4]}-{self.isbn[4:9]}-{self.isbn[9]}"
+            if len(self.isbn) == 13:
+                isbn_str = f"{self.isbn[0:3]}-{self.isbn[3]}-{self.isbn[4:7]}-{self.isbn[7:12]}-{self.isbn[12]}"
+        else:
+            isbn_str = "None"
         return (
             f"Book ID: {self.book_id}, "
             f"Title: {self.title}, "
             f"Author: {self.author}, "
-            f"ISBN: {self.isbn}, "
+            f"ISBN: {isbn_str}, "
             f"Page Count: {self.page_count}, "
             f"Genres: {sorted(self.genres) if self.genres else None}, "
             f"Image File: {self.image_path}"
@@ -76,9 +84,9 @@ class Book:
 
         if len(isbn) != 10:
             return False
-        if not isbn[0:9].isnumeric() and  not (isbn[-1].lower() == "x" or isbn[-1].lower().isnumeric()):
+        if not isbn[0:9].isnumeric() and not (isbn[-1].lower() == "x" or isbn[-1].lower().isnumeric()):
             return False
-        isbn10_sum = 0 if isbn[-1].lower() == "x" else int(isbn[-1])
+        isbn10_sum = 10 if isbn[-1].lower() == "x" else int(isbn[-1])
         for i in range(9):
             isbn10_sum += (int(isbn[i]) * (10 - i))
         return isbn10_sum % 11 == 0

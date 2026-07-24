@@ -42,7 +42,7 @@ class TestBookStr(unittest.TestCase):
                 f"Book ID: BOOK-a1b2c3d4, "
                 f"Title: Book Title Here, "
                 f"Author: Fake Author, "
-                f"ISBN: 9780141439518, "
+                f"ISBN: 978-0-141-43951-8, "
                 f"Page Count: 100, "
                 f"Genres: ['fantasy, romance'], "
                 f"Image File: path/to/image"
