@@ -26,14 +26,14 @@ class Book:
             self.genres: set[str] | None = {s.lower() for s in genres} if genres else set()
 
     def __str__(self) -> str:
-        isbn_str: str = ""
+        isbn_str: str | None = ""
         if self.isbn:
             if len(self.isbn) == 10:
                 isbn_str = f"{self.isbn[0]}-{self.isbn[1:4]}-{self.isbn[4:9]}-{self.isbn[9]}"
             if len(self.isbn) == 13:
                 isbn_str = f"{self.isbn[0:3]}-{self.isbn[3]}-{self.isbn[4:7]}-{self.isbn[7:12]}-{self.isbn[12]}"
         else:
-            isbn_str = "None"
+            isbn_str = None
         return (
             f"Book ID: {self.book_id}, "
             f"Title: {self.title}, "
@@ -104,14 +104,3 @@ class Book:
             else:
                 isbn13_sum += (int(isbn[i]) * 3)
         return isbn13_sum % 10 == 0
-
-
-
-
-
-
-
-
-
-
-
