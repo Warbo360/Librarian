@@ -6,7 +6,7 @@ class TestBookFromDict(unittest.TestCase):
         book_dict = {
             "title": "BOOK TITLE",
             "image_path": "path/to/image",
-            "isbn": "123-4-56-789012-3",
+            "isbn": "9780141439518",
             "author": "fake author",
             "page_count": 100,
             "genres": ["fantasy", "romance"],
@@ -15,7 +15,7 @@ class TestBookFromDict(unittest.TestCase):
         book1 = Book(
             "BOOK TITLE",
             "path/to/image",
-            "123-4-56-789012-3",
+            "9780141439518",
             "fake author",
             100,
             {"Fantasy", "Romance"},

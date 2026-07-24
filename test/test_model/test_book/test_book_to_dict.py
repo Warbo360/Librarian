@@ -27,7 +27,7 @@ class TestBookToDict(unittest.TestCase):
         book1 = Book(
             "Book Title Here",
             "path/to/image",
-            "123-4-56-789012-3",
+            "9780141439518",
             "Fake Author",
             100,
             {"Fantasy, Romance"},
@@ -37,7 +37,7 @@ class TestBookToDict(unittest.TestCase):
             "book_id": "BOOK-a1b2c3d4",
             "title": "Book Title Here",
             "image_path": "path/to/image",
-            "isbn": "123-4-56-789012-3",
+            "isbn": "9780141439518",
             "author": "Fake Author",
             "page_count": 100,
             "genres": ['fantasy, romance']

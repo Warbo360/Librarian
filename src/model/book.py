@@ -14,7 +14,7 @@ class Book:
     ) -> None:
 
             if isbn is not None:
-                if not self.valid_isbn(isbn):
+                if not self.valid_10isbn(isbn) and not self.valid_13isbn(isbn):
                     raise ValueError(f"Invalid ISBN format or chechsum: '{isbn}'")
 
             self.book_id: str = book_id if book_id else f"BOOK-{uuid.uuid4().hex[:8]}"
@@ -72,25 +72,32 @@ class Book:
         )
 
     @staticmethod
-    def valid_isbn(isbn: str) -> bool:
+    def valid_10isbn(isbn: str) -> bool:
 
-        if len(isbn) == 10:
-            if isbn[0:9].isnumeric() and (isbn[-1].lower() == "x" or isbn[-1].lower().isnumeric()):
-                isbn10_sum = 0
-                if isbn[-1].lower() == "x":
-                    isbn10_sum = 10
-                else:
-                    isbn10_sum = int(isbn[-1])
-                for i in range(9):
-                    isbn10_sum += (int(isbn[i]) * (10 - i))
-                if isbn10_sum % 11 == 0:
-                    return True
+        if len(isbn) != 10:
             return False
+        if not isbn[0:9].isnumeric() and  not (isbn[-1].lower() == "x" or isbn[-1].lower().isnumeric()):
+            return False
+        isbn10_sum = 0 if isbn[-1].lower() == "x" else int(isbn[-1])
+        for i in range(9):
+            isbn10_sum += (int(isbn[i]) * (10 - i))
+        return isbn10_sum % 11 == 0
 
-        # TODO: Finished this isbn validation step, then write tests for this please
-        elif len(isbn) == 13:
-            pass
-        return False
+    @staticmethod
+    def valid_13isbn(isbn: str) -> bool:
+        if len(isbn) != 13:
+            return False
+        if not isbn.isnumeric():
+            return False
+        isbn13_sum: int = 0
+        for i in range(13):
+            if i % 2 == 0:
+                isbn13_sum += int(isbn[i])
+            else:
+                isbn13_sum += (int(isbn[i]) * 3)
+        return isbn13_sum % 10 == 0
+
+
 
 
 

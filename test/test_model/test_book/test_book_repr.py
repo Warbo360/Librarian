@@ -30,7 +30,7 @@ class TestBookStr(unittest.TestCase):
         book1 = Book(
             "Book Title Here",
             "path/to/image",
-            "123-4-56-789012-3",
+            "9780141439518",
             "Fake Author",
             100,
             {"Fantasy, Romance"},
@@ -43,7 +43,7 @@ class TestBookStr(unittest.TestCase):
                 f"(book_id='BOOK-a1b2c3d4', "
                 f"title='Book Title Here', "
                 f"author='Fake Author', "
-                f"isbn='123-4-56-789012-3', "
+                f"isbn='9780141439518', "
                 f"page_count=100, "
                 f"genres=['fantasy, romance'])"
             ),
