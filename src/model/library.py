@@ -19,10 +19,19 @@ class Library:
     def get_book(self, book: Book) -> Book | None:
         return self.books.get(book.book_id)
 
+    def get_books(self, books: list[Book]) -> list[Book]:
+        book_list: list[Book] = []
+        for book in books:
+            if book.book_id in self.books:
+                current_book = self.get_book(book)
+                if current_book:
+                    book_list.append(current_book)
+        return book_list
+
     def remove_book(self, book: Book) -> Book | None:
         return self.books.pop(book.book_id, None)
 
-    def remove_books(self, books: list[Book]) -> list[Book] | None:
+    def remove_books(self, books: list[Book]) -> list[Book]:
         book_list: list[Book] = []
         for book in books:
             if book.book_id in self.books:
@@ -37,11 +46,11 @@ class Library:
 
     @classmethod
     def from_dict(cls, data: dict) -> Library:
-        id: str = data["lib_id"]
         name: str = data["lib_name"]
+        id: str = data["lib_id"]
         raw_books: list | None = data.get("books")
         books = [Book.from_dict(book) for book in raw_books] if raw_books else []
-        return cls(id, name, books)
+        return cls(name, id, books)
 
     def __str__(self) -> str:
         book_str = "\n".join(f" - {str(book)}" for book in self.books.values()) if self.books else " - None"

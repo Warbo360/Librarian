@@ -1,41 +1,51 @@
+from copyreg import remove_extension
 from .library import Library
 import json
 
 class LibManager:
-    def __init__(self):
-        self.libraries: dict[str, Library] = {}
+    def __init__(self, libraries: list[Library] | None = None):
+        self.libraries: dict[str, Library] = {library.lib_id: library for library in libraries} if libraries else {}
 
     def add_library(self, library: Library) -> None:
-        self.libraries[library.name] = library
+        self.libraries[library.lib_id] = library
 
     def add_libraries(self, libraries: list[Library]) -> None:
         for library in libraries:
-            self.libraries[library.name] = library
+            self.libraries[library.lib_id] = library
 
-    def remove_library(self, lib_name: str) -> Library | None:
-        return self.libraries.pop(lib_name) if self.libraries[lib_name] else None
+    def remove_library(self, lib: Library) -> Library | None:
+        return self.libraries.pop(lib.lib_id) if self.libraries[lib.lib_id] else None
 
-    def remove_all_libraries(self) -> list[Library] | None:
-        remove_libraries: list[Library] = []
-        if self.libraries:
-            for library in self.libraries:
-                remove_libraries.append(self.libraries.pop(library))
-            return remove_libraries
-        return None
+    def remove_libraries(self, libs: list[Library]) -> list[Library]:
+        book_list: list[Library] = []
+        for lib in libs:
+            if lib.lib_id in self.libraries:
+                popped_lib: Library | None = self.remove_library(lib)
+                if popped_lib:
+                    book_list.append(popped_lib)
+        return book_list
 
-    def get_library(self, lib_name: str) -> Library | None:
-        return self.libraries[lib_name] if self.libraries[lib_name] else None
+    def remove_all_libraries(self) -> list[Library]:
+        rm_libraries: list[Library] = list(self.libraries.values()) if self.libraries else []
+        self.libraries.clear()
+        return rm_libraries
+
+    def get_library(self, lib: Library) -> Library | None:
+        return self.libraries[lib.lib_id] if self.libraries[lib.lib_id] else None
+
+    def get_libraries(self, libs: list[Library]) -> list[Library]:
+        ls_list: list[Library] = []
+        for lib in libs:
+            current_lib = self.get_library(lib)
+            if current_lib:
+                ls_list.append(current_lib)
+        return ls_list
 
     def get_all_libraries(self) -> list[Library]:
-        return list(self.libraries.values())
+        return list(self.libraries.values()) if self.libraries else []
 
     def to_dict(self) -> dict:
-        return {
-            "libraries": {
-                library_name: library.to_dict() for library_name, library in
-                self.libraries.items()
-            }
-        }
+        return {"libraries": {library_id: library.to_dict() for library_id, library in self.libraries.items()}}
 
     @classmethod
     def from_dict(cls, data: dict) -> LibManager:
@@ -47,16 +57,18 @@ class LibManager:
         return lib_man
 
     def __str__(self) -> str:
-        return_string: str = "\n\n+------ Start of this set of libraries ------+\n"
-        if self.libraries:
-            for library in self.libraries:
-                return_string = return_string + (
-                    f"{str(library)}"
-                )
-            return return_string + (
-                "\n+------ End of this set of libraries ------+\n\n"
-            )
-        return f"\n\n| ====== Empty Library Manager ====== |\n\n"
+        libraries_str: str = "\n".join(f"{str(library)}" for library in self.libraries.values()) if self.libraries else (
+        f"\n+************************************* No Libraries ************************************************+"
+        )
+        return (
+            f"\n+====================================== Libraries ==================================================+\n"
+            f"{libraries_str}\n"
+            f"\n+===================================================================================================+\n"
+        )
+
+    def __repr__(self) -> str:
+        libraries_str: list = list(self.libraries.values())
+        return f"LibManager({libraries_str!r})"
 
     def save_to_json(self, file_name: str) -> None:
         with open(file_name, "w") as file:
