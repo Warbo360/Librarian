@@ -64,7 +64,7 @@ class Book:
             "isbn": self.isbn,
             "author": self.author,
             "page_count": self.page_count,
-            "genres": list(self.genres) if self.genres else None
+            "genres": sorted(self.genres) if self.genres else None
         }
 
     @classmethod
