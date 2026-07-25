@@ -4,8 +4,6 @@ import uuid
 
 class Library:
 
-    # NOTE: Books are stored in dicts with book id as the key string to the rest of the book
-
     def __init__(self, name: str, lib_id: str | None = None, books: list[Book] | None = None):
         self.name: str = name
         self.lib_id: str = lib_id if lib_id else f"LIBRARY-{uuid.uuid4().hex[:8]}"
