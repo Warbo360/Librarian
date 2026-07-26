@@ -28,6 +28,9 @@ class Library:
                     book_list.append(current_book)
         return book_list
 
+    def get_all_books(self) -> list[Book]:
+        return list(self.books.values()) if self.books else []
+
     def remove_book(self, book: Book) -> Book | None:
         return self.books.pop(book.book_id, None)
 
@@ -37,6 +40,11 @@ class Library:
             if book.book_id in self.books:
                 popped_book: Book = self.books.pop(book.book_id)
                 book_list.append(popped_book)
+        return book_list
+
+    def remove_all_books(self) -> list[Book]:
+        book_list: list[Book] = list(self.books.values()) if self.books else []
+        self.books.clear()
         return book_list
 
     def to_dict(self) -> dict[str, Any]:
