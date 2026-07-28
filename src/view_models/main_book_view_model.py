@@ -103,7 +103,7 @@ class MainAppViewModel(QObject):
             return f"Library List:\n - {joined_libs}"
         return "No Libraries"
 
-    # === Book Slots for ViewModel to Recieve Messages From ==
+    # === Book Slots for ViewModel to Recieve Messages From ===
 
     @Slot(str, str, str, str, int, list, str)
     def add_book_to_active_library(
@@ -122,7 +122,7 @@ class MainAppViewModel(QObject):
         genres_set = set(book_genres) if book_genres else set()
         new_book: Book = Book(book_title, book_image, book_isbn, book_author, book_page_count, genres_set, book_id)
         self._active_library.add_book(new_book)
-        self.books_added.emit([book_title])
+        self.books_added.emit([new_book.book_id])
         self.active_library_changed.emit(self.active_library_id)
 
     @Slot(str)
@@ -135,9 +135,45 @@ class MainAppViewModel(QObject):
             return
         removed_book: Book = self._active_library.books[book_id]
         self._active_library.remove_book(removed_book)
-        self.books_removed.emit([removed_book.title])
+        self.books_removed.emit([removed_book.book_id])
         self.active_library_changed.emit(self.active_library_id)
 
+    @Slot(str)
+    def book_selected_from_active_library(self, book_id: str) -> None:
+        if not self._active_library:
+            print("No library currently selected")
+            return
+        if book_id not in self._active_library.books:
+            print("Book is not in selected library")
+            return
+        selected_book: Book = self._active_library.books[book_id]
+        self._active_book = selected_book
+        self.active_book_changed.emit(selected_book.book_id)
+
+    @Slot(str)
+    def book_deselected_from_active_library(self, book_id: str) -> None:
+        if not self._active_library:
+            print("No active library currently selected")
+            return
+        if not self._active_book or book_id != self._active_book.book_id:
+            print("Deselected book is not in currently selected library")
+            return
+        deselected_book: str = self._active_book.book_id
+        self._active_book = None
+        self.active_book_changed.emit(deselected_book)
+
+    # === Active Library Slot ===
+
+    @Slot(str, str, list)
+    def new_library_added(self, library_name: str, library_id: str, book_list: list) -> None:
+        if not self._lib_manager:
+            print("No active library manager configured")
+            return
+        new_library: Library = Library(library_name, library_id, book_list)
+        self._active_library = new_library
+        self._lib_manager.add_library(new_library)
+        self.libraries_changed.emit()
+        self.active_library_changed.emit(new_library.lib_id)
 
 
 
