@@ -14,6 +14,7 @@ class MainAppViewModel(QObject):
     libraries_added: Signal = Signal(list[str])
     libraries_removed: Signal = Signal(list[str])
     libraries_cleared: Signal = Signal()
+    libraries_changed: Signal = Signal()
 
 
     def __init__(self, lib_manager: LibManager | None = None):
@@ -23,28 +24,81 @@ class MainAppViewModel(QObject):
         self._active_library: Library | None = None
 
     # === Active Book Properties ===
+
     @Property(str, notify = active_book_changed)
     def active_book_title(self) -> str:
-        if self._active_book:
-            return self._active_book.title
-        return ""
+        return (self._active_book and self._active_book.title) or ""
 
     @Property(str, notify = active_book_changed)
     def active_book_img(self) -> str:
-        if self._active_book:
-            return self._active_book.image_path
-        return ""
+        return (self._active_book and self._active_book.image_path) or ""
 
     @Property(str, notify = active_book_changed)
     def active_book_isbn(self) -> str:
-        if self._active_book:
-            return self._active_book.isbn if self._active_book.isbn else ""
-        return ""
+        return (self._active_book and self._active_book.isbn) or ""
 
     @Property(str, notify = active_book_changed)
     def active_book_author(self) -> str:
-        if self._active_book:
-            return self._active_book.author if self._active_book.author else ""
-        return ""
+        return (self._active_book and self._active_book.author) or ""
 
+    @Property(int, notify = active_book_changed)
+    def active_book_page_count(self) -> int:
+        return (self._active_book and self._active_book.page_count) or 0
 
+    @Property(str, notify = active_book_changed)
+    def active_book_page_count_display(self) -> str:
+        page_count: int = self.active_book_page_count # type: ignore (thinks its an Property type so it does not like int)
+        return f"Page Count: {page_count}" if page_count > 0 else f"Page Count: Unknown"
+
+    @Property(list, notify = active_book_changed)
+    def active_book_genres(self) -> list[str]:
+        if self._active_book and self._active_book.genres:
+            return list(self._active_book.genres)
+        return []
+
+    @Property(str, notify = active_book_changed)
+    def active_book_genres_display(self) -> str:
+        genres_list: list[str] = self.active_book_genres # type: ignore
+        if genres_list:
+            return f"Genres: {', '.join(genres_list)}"
+        return "Genres: Unknown"
+
+    @Property(str, notify = active_book_changed)
+    def active_book_id(self) -> str:
+        return (self._active_book and self._active_book.book_id) or ""
+
+    # === Active Library Properties ===
+
+    @Property(str, notify = active_library_changed)
+    def active_library_id(self) -> str:
+        return (self._active_library and self._active_library.lib_id) or ""
+
+    @Property(list, notify = active_library_changed)
+    def active_library_books(self) -> list[str]:
+        if self._active_library and self._active_library.books:
+            return list(self._active_library.books)
+        return []
+
+    @Property(str, notify = active_library_changed)
+    def active_library_books_display(self) -> str:
+        book_list: list[str] = self.active_library_books # type: ignore
+        if book_list:
+            joined_books: str = '\n - '.join(book_list)
+            return f"Book List: {joined_books}"
+        return "No Books"
+
+    # === Library Manager Properties ===
+
+    @Property(list, notify = libraries_changed)
+    def library_manager_libraries(self) -> list[str]:
+        if self._lib_manager and self._lib_manager.libraries:
+            return list(self._lib_manager.libraries)
+        return []
+
+    @Property(str, notify = libraries_changed)
+    def library_manager_libraries_display(self) -> str:
+        library_list: list = self.library_manager_libraries # type: ignore
+        if library_list:
+            joined_libs: str = f"\n - ".join(library_list)
+            return f"Library List:\n - {joined_libs}"
+        return "No Libraries"
