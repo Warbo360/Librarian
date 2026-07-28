@@ -102,3 +102,59 @@ class MainAppViewModel(QObject):
             joined_libs: str = f"\n - ".join(library_list)
             return f"Library List:\n - {joined_libs}"
         return "No Libraries"
+
+    # === Book Slots for ViewModel to Recieve Messages From ==
+
+    @Slot(str, str, str, str, int, list, str)
+    def add_book_to_active_library(
+        self,
+        book_title: str,
+        book_image: str,
+        book_isbn: str = "",
+        book_author: str = "",
+        book_page_count: int = 0,
+        book_genres: list[str] | None = None,
+        book_id: str = ""
+    ) -> None:
+        if not self._active_library:
+            print("Cannot add a book with no library selected")
+            return
+        genres_set = set(book_genres) if book_genres else set()
+        new_book: Book = Book(book_title, book_image, book_isbn, book_author, book_page_count, genres_set, book_id)
+        self._active_library.add_book(new_book)
+        self.books_added.emit([book_title])
+        self.active_library_changed.emit(self.active_library_id)
+
+    @Slot(str)
+    def remove_book_from_active_library(self, book_id: str) -> None:
+        if not self._active_library:
+            print("Cannot remove a book with no library selected")
+            return
+        if book_id not in self._active_library.books:
+            print("Book is not in selected library")
+            return
+        removed_book: Book = self._active_library.books[book_id]
+        self._active_library.remove_book(removed_book)
+        self.books_removed.emit([removed_book.title])
+        self.active_library_changed.emit(self.active_library_id)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
