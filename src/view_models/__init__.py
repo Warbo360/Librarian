@@ -1,1 +1,1 @@
-from .edit_book_view_model import BookViewModel
+from .main_book_view_model import MainAppViewModel
