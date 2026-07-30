@@ -2,7 +2,7 @@ import sys
 from view_models import MainAppViewModel
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QWidget, QApplication, QMainWindow, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem, Qlabel, QPushButton,
+    QGridLayout, QWidget, QApplication, QMainWindow, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem, Qlabel, QPushButton,
     QGroupBox
 )
 
@@ -15,4 +15,14 @@ class MainAppWindow(QMainWindow):
         self._init_ui()
 
     def _init_ui(self) -> None:
-        main_book_viewer: QHBoxLayout = QHBoxLayout()
+
+        # === Main App Wrapper ===
+        main_app_wrapper_widget: QHBoxLayout = QHBoxLayout()
+
+        # === Right Book Viewer ===
+        main_book_viewer: QGridLayout = QGridLayout()
+
+        # === Left Library Selection ===
+        library_viewer: QVBoxLayout = QVBoxLayout()
+        library_list: QListWidget = QListWidget()
+
