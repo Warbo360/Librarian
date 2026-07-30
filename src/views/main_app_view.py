@@ -2,8 +2,8 @@ import sys
 from view_models import MainAppViewModel
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QGridLayout, QWidget, QApplication, QMainWindow, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem, Qlabel, QPushButton,
-    QGroupBox
+    QGridLayout, QLabel, QMenuBar, QWidget, QApplication, QMainWindow, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem,
+    QPushButton, QGroupBox
 )
 
 class MainAppWindow(QMainWindow):
@@ -12,6 +12,8 @@ class MainAppWindow(QMainWindow):
         self.view_model = view_model
         self.setWindowTitle("Librarian")
         self.showMaximized()
+        self._init_ui()
+        self.menubar: QMenuBar = QMenuBar()
         self._init_ui()
 
     def _init_ui(self) -> None:
@@ -23,6 +25,9 @@ class MainAppWindow(QMainWindow):
         main_book_viewer: QGridLayout = QGridLayout()
 
         # === Left Library Selection ===
-        library_viewer: QVBoxLayout = QVBoxLayout()
+        library_viewer_layout: QVBoxLayout = QVBoxLayout()
         library_list: QListWidget = QListWidget()
+        library_list_label: QLabel = QLabel("Your Libraries")
+        library_viewer_layout.addWidget(library_list)
+        library_viewer_layout.addWidget(library_list_label)
 

@@ -1,5 +1,5 @@
 from PySide6.QtCore import QObject, Property, Slot, Signal
-from src.model import Book, Library, LibManager
+from model import Book, Library, LibManager
 
 class MainAppViewModel(QObject):
 

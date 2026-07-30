@@ -1,4 +1,3 @@
-from copyreg import remove_extension
 from .library import Library
 import json
 
