@@ -1,5 +1,6 @@
 from PySide6.QtCore import QObject, Property, Slot, Signal
 from model import Book, Library, LibManager
+from src.model import library_manager
 
 class MainAppViewModel(QObject):
 
@@ -97,8 +98,8 @@ class MainAppViewModel(QObject):
 
     @Property(str, notify = libraries_changed)
     def library_manager_libraries_display(self) -> str:
-        library_list: list = self.library_manager_libraries # type: ignore
-        if library_list:
+        if self._lib_manager and self._lib_manager.libraries:
+            library_list: list = list(self._lib_manager.libraries)
             joined_libs: str = f"\n - ".join(library_list)
             return f"Library List:\n - {joined_libs}"
         return "No Libraries"
