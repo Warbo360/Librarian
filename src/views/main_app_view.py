@@ -12,8 +12,14 @@ class MainAppWindow(QMainWindow):
         self.setWindowTitle("Librarian")
         self.showMaximized()
         self._init_ui()
-        self.menubar: QMenuBar = QMenuBar()
-        self._init_ui()
+        self._init_menubar()
+
+    def _init_menubar(self) -> None:
+        self.menubar: QMenuBar = self.menuBar()
+        self.menubar.addMenu("File")
+        self.menubar.addMenu("Edit")
+        self.menubar.addMenu("View")
+        self.menubar.addMenu("Help")
 
     def _init_ui(self) -> None:
 
@@ -31,10 +37,10 @@ class MainAppWindow(QMainWindow):
         # === Left Library Selection ===
         library_selection_widget: QWidget = QWidget()
         library_viewer_layout: QVBoxLayout = QVBoxLayout()
-        library_list_widget: QListWidget = QListWidget()
+        self.library_list_widget: QListWidget = QListWidget()
         library_list_label: QLabel = QLabel("Your Libraries")
         library_viewer_layout.addWidget(library_list_label)
-        library_viewer_layout.addWidget(library_list_widget)
+        library_viewer_layout.addWidget(self.library_list_widget)
         library_selection_widget.setLayout(library_viewer_layout)
 
         # === Linking the Separate Sections to Main Wrapper ===
@@ -42,4 +48,5 @@ class MainAppWindow(QMainWindow):
         main_app_wrapper_layout.addWidget(book_viewer_widget)
         main_app_wrapper_widget.setLayout(main_app_wrapper_layout)
         self.setCentralWidget(main_app_wrapper_widget)
+
 
