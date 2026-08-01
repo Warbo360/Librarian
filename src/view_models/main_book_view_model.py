@@ -1,3 +1,4 @@
+import os
 from PySide6.QtCore import QObject, Property, Slot, Signal
 from model import Book, Library, LibManager
 from src.model import library_manager
@@ -216,6 +217,17 @@ class MainAppViewModel(QObject):
         self._active_book = None
         self.active_book_changed.emit("")
         self.libraries_changed.emit()
+
+    def get_book_image_by_id(self, book_id: str) -> str:
+        default_image: str = "assets/default_book_image.png"
+        if not self._active_library:
+            return default_image
+        if book_id not in self._active_library.books:
+            return default_image
+        book_model_image_file_path: str = self._active_library.books[book_id].image_path
+        if book_model_image_file_path and os.path.exists(book_model_image_file_path):
+            return book_model_image_file_path
+        return default_image
 
 
 
