@@ -23,7 +23,10 @@ class Book:
             self.image_path: str = image_path
             self.isbn: str | None = isbn
             self.page_count: int | None = page_count
-            self.genres: set[str] | None = {s.lower() for s in genres} if genres else set()
+            if genres is not None:
+                self.genres = {str(s).lower() for s in genres if not isinstance(s, type)}
+            else:
+                self.genres = set()
 
     def __str__(self) -> str:
         isbn_str: str | None = ""

@@ -16,10 +16,10 @@ class Library:
         for book in books:
             self.add_book(book)
 
-    def get_book(self, book: Book) -> Book | None:
+    def get_book(self, book_id: str) -> Book | None:
         return self.books.get(book.book_id)
 
-    def get_books(self, books: list[Book]) -> list[Book]:
+    def get_books(self, books: list[str]) -> list[Book]:
         book_list: list[Book] = []
         for book in books:
             if book.book_id in self.books:

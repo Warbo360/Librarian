@@ -79,3 +79,8 @@ use tkinter, but for somehting more modern looking when with PySide6)
 ### DONE
 
 ### BUGS/NOTSURE
+
+### Attributions
+
+ Default Book Icon Image: <a href="https://www.flaticon.com/free-icons/reading" 
+ title="reading icons">Reading icons created by meaicon - Flaticon</a>

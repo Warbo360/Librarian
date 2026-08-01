@@ -1,6 +1,7 @@
 import os
 from PySide6.QtCore import QObject, Property, Slot, Signal
-from model import Book, Library, LibManager
+from src.model import Book, Library, LibManager
+from pathlib import Path
 
 class MainAppViewModel(QObject):
 
@@ -106,7 +107,7 @@ class MainAppViewModel(QObject):
 
     # === Book Slots for ViewModel to Recieve Messages From ===
 
-    @Slot(str, str, str, str, int, object, str)
+    @Slot(str, str, str, str, int, object)
     def add_book_to_active_library(
         self,
         book_title: str,
@@ -115,7 +116,7 @@ class MainAppViewModel(QObject):
         book_author: str = "",
         book_page_count: int = 0,
         book_genres: list[str] | None = None,
-        book_id: str = ""
+        book_id: None = None
     ) -> None:
         if not self._active_library:
             print("Cannot add a book with no library selected")
@@ -124,7 +125,9 @@ class MainAppViewModel(QObject):
         genres_set = set(genres_set)
         new_book: Book = Book(book_title, book_image, book_isbn, book_author, book_page_count, genres_set, book_id)
         self._active_library.add_book(new_book)
-        self.books_added.emit([new_book.book_id])
+        if self._lib_manager:
+            self._lib_manager.save_to_json("libraries.json")
+        self.books_added.emit()
         self.active_library_changed.emit(self.active_library_id)
 
     @Slot(str)
@@ -140,7 +143,7 @@ class MainAppViewModel(QObject):
             self.active_book_changed.emit("")
         removed_book: Book = self._active_library.books[book_id]
         self._active_library.remove_book(removed_book)
-        self.books_removed.emit([removed_book.book_id])
+        self.books_removed.emit()
         self.active_library_changed.emit(self.active_library_id)
 
     @Slot(str)
@@ -176,6 +179,7 @@ class MainAppViewModel(QObject):
         new_library: Library = Library(library_name, library_id, book_list)
         self._active_library = new_library
         self._lib_manager.add_library(new_library)
+        self._lib_manager.save_to_json("libraries.json")
         self.libraries_changed.emit()
         self.active_library_changed.emit(new_library.lib_id)
 
@@ -187,10 +191,9 @@ class MainAppViewModel(QObject):
         if library_id not in self._lib_manager.libraries:
             print("Library not in current collection")
             return
-        removed_library: Library = self._lib_manager.libraries[library_id]
-        self._lib_manager.remove_library(removed_library)
+        self._lib_manager.remove_library(library_id)
         self.libraries_changed.emit()
-        self.libraries_removed.emit([library_id])
+        self.libraries_removed.emit()
 
     @Slot(str)
     def library_selected(self, library_id: str) -> None:
@@ -218,15 +221,37 @@ class MainAppViewModel(QObject):
         self.libraries_changed.emit()
 
     def get_book_image_by_id(self, book_id: str) -> str:
-        default_image: str = "assets/default_book_image.png"
-        if not self._active_library:
-            return default_image
-        if book_id not in self._active_library.books:
+        root = self.get_project_root()
+        default_image: str = str(root / "assets" / "default_book_image.png")
+        if not self._active_library or (book_id not in self._active_library.books):
             return default_image
         book_model_image_file_path: str = self._active_library.books[book_id].image_path
         if book_model_image_file_path and os.path.exists(book_model_image_file_path):
             return book_model_image_file_path
         return default_image
+
+    def get_book_title_by_id(self, book_id:str) -> str:
+        if not self._active_library:
+            return "No active library selected"
+        if book_id not in self._active_library.books:
+            return "Book is not in selected library"
+        book_title: str = self._active_library.books[book_id].title
+        return book_title
+
+    def get_project_root(self) -> Path:
+        current_path = Path(__file__).resolve()
+        for parent in current_path.parents:
+            if (parent / "main.py").exists():
+                return parent
+        return current_path.parent
+
+    def get_library_name_by_id(self, library_id: str) -> str:
+        if not self._lib_manager:
+            return "No library manager configured currently"
+        if library_id not in self._lib_manager.libraries:
+            return f"Selected library ID not in current environment"
+        library_name: str = self._lib_manager.libraries[library_id].name
+        return library_name
 
 
 

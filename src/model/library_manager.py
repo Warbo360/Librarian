@@ -1,3 +1,4 @@
+import os
 from .library import Library
 import json
 
@@ -12,16 +13,15 @@ class LibManager:
         for library in libraries:
             self.libraries[library.lib_id] = library
 
-    def remove_library(self, lib: Library) -> Library | None:
-        return self.libraries.pop(lib.lib_id) if self.libraries[lib.lib_id] else None
+    def remove_library(self, library_id: str) -> Library | None:
+        return self.libraries.pop(library_id, None)
 
-    def remove_libraries(self, libs: list[Library]) -> list[Library]:
+    def remove_libraries(self, libs: list[str]) -> list[Library]:
         book_list: list[Library] = []
         for lib in libs:
-            if lib.lib_id in self.libraries:
-                popped_lib: Library | None = self.remove_library(lib)
-                if popped_lib:
-                    book_list.append(popped_lib)
+            popped_lib: Library | None = self.remove_library(lib)
+            if popped_lib:
+                book_list.append(popped_lib)
         return book_list
 
     def remove_all_libraries(self) -> list[Library]:
@@ -29,10 +29,10 @@ class LibManager:
         self.libraries.clear()
         return rm_libraries
 
-    def get_library(self, lib: Library) -> Library | None:
-        return self.libraries[lib.lib_id] if self.libraries[lib.lib_id] else None
+    def get_library(self, library_id: str) -> Library | None:
+        return self.libraries.get(library_id)
 
-    def get_libraries(self, libs: list[Library]) -> list[Library]:
+    def get_libraries(self, libs: list[str]) -> list[Library]:
         ls_list: list[Library] = []
         for lib in libs:
             current_lib = self.get_library(lib)
@@ -70,9 +70,19 @@ class LibManager:
         return f"LibManager({libraries_str!r})"
 
     def save_to_json(self, file_name: str) -> None:
-        with open(file_name, "w") as file:
+        with open(file_name, "w", encoding = "utf-8") as file:
             json.dump(self.to_dict(), file)
 
-    def load_from_json(self, file_name: str) -> LibManager:
-        with open(file_name, "r") as file:
-            return LibManager.from_dict(json.load(file))
+    def load_from_json(self, file_name: str) -> None:
+        if not os.path.exists(file_name):
+            return
+        try:
+            with open(file_name, "r", encoding = "utf-8") as file:
+                raw_data = json.load(file)
+            self.libraries.clear()
+            libraries_data: dict = raw_data.get("libraries", {})
+
+            for lib_id, library_dict in libraries_data.items():
+                self.libraries[lib_id] = Library.from_dict(library_dict)
+        except Exception as e:
+            print(f"Failed to restore project storage system: {e}")
