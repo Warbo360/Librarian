@@ -2,7 +2,7 @@ from PySide6.QtGui import QPixmap
 from view_models import MainAppViewModel
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QFrame, QGridLayout, QLabel, QLayoutItem, QMenuBar, QScrollArea, QWidget, QApplication, QMainWindow, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem,
+    QFrame, QGridLayout, QLabel, QLayoutItem, QMenu, QMenuBar, QScrollArea, QWidget, QApplication, QMainWindow, QHBoxLayout, QVBoxLayout, QListWidget, QListWidgetItem,
     QPushButton, QGroupBox
 )
 
@@ -75,6 +75,14 @@ class BookGridPanelWidget(QWidget):
             img_label.setScaledContents(True)
             img_label.setText("Cover")
 
+            verified_path: str = self.view_model.get_book_image_by_id(book_id)
+            pixmap: QPixmap = QPixmap(verified_path)
+
+            if not pixmap.isNull:
+                img_label.setPixmap(pixmap)
+            else:
+                img_label.setText("Error Image Could not Load")
+
             title_caption: QLabel = QLabel(f"ID: {book_id}")
             title_caption.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -94,10 +102,12 @@ class MainAppWindow(QMainWindow):
 
     def _init_menubar(self) -> None:
         self.menubar: QMenuBar = self.menuBar()
-        self.menubar.addMenu("File")
-        self.menubar.addMenu("Edit")
-        self.menubar.addMenu("View")
-        self.menubar.addMenu("Help")
+        self.file_menu: QMenu = self.menubar.addMenu("File")
+        self.edit_menu: QMenu = self.menubar.addMenu("Edit")
+        self.view_mneu: QMenu = self.menubar.addMenu("View")
+        self.help_menu: QMenu = self.menubar.addMenu("Help")
+        exit_action: QAction = self.file_menu.addAction("Exit", self.close)
+        exit_action.setShortcut("Ctrl+Q")
 
 
 

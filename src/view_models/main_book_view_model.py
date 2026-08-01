@@ -1,7 +1,6 @@
 import os
 from PySide6.QtCore import QObject, Property, Slot, Signal
 from model import Book, Library, LibManager
-from src.model import library_manager
 
 class MainAppViewModel(QObject):
 
