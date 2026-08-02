@@ -21,15 +21,12 @@ friendly, and customizable too.
 
 ## Usage
 
-```bash
-python PyLib --OptionalISBN
-```
-
 ## Author
 
 ## What is the project?
 
-- I was a program that builds a user collection of books via user input
+- I was a program that builds a user collection of books via user input, stores 
+  those in books in libraries that can be saved for persistent sessions
 
 ## What is the minimal viable product?
 
