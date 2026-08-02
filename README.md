@@ -27,4 +27,9 @@ git clone https://github.com/Warbo360/Librarian
 cd Librarian
 uv
 uv run main.py
-```
+```                                          
+
+### Attributions
+
+ Default Book Icon Image: <a href="https://www.flaticon.com/free-icons/reading" 
+ title="reading icons">Reading icons created by meaicon - Flaticon</a>
