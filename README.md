@@ -25,9 +25,16 @@ A Python based book and library management tool through the **PySide6** library.
 ```bash
 git clone https://github.com/Warbo360/Librarian
 cd Librarian
-uv
 uv run main.py
 ```                                          
+
+### Project Context
+
+- This was made in an effort to make a GUI based application for the first time 
+  for myself, if you have comments on the project anything would be appreciated 
+  so I can keep learning :)
+- Also made as one of the personal projects through 
+  [boot.dev](https://www.boot.dev/) and their Back-end Developer Path.
 
 ### Attributions
 
