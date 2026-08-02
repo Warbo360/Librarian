@@ -33,3 +33,4 @@ uv run main.py
 
  Default Book Icon Image: <a href="https://www.flaticon.com/free-icons/reading" 
  title="reading icons">Reading icons created by meaicon - Flaticon</a>
+ [**PySide6**](https://doc.qt.io/qtforpython-6/index.html)
