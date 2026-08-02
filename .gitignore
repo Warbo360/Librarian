@@ -15,3 +15,10 @@ libraries.json
 
 # Editing Sessions
 *.vim
+
+# pyright config
+pyrightconfig.json
+
+# whitelisted default book image
+assets/*
+!assets/default_book_image.png
