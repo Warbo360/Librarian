@@ -8,10 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+.uv
 
-# Test Generated JSON
-src/test_save.json
+# Local application data
+libraries.json
 
 # Editing Sessions
 *.vim
-my_*
